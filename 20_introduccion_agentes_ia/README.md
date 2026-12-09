@@ -4,7 +4,7 @@ Jueves 10 de diciembre de 2026, 10:30–12:00. El agente coteja el relato de
 CALL-002 con recomendaciones del Banco de España y cambia de artículo al
 recibir una segunda pregunta sobre el bloqueo de llamadas.
 
-- [Presentación autocontenida](20_introduccion_agentes_ia_presentacion.html) y [fuente Quarto](presentacion.qmd).
+- [Presentación autocontenida](20_introduccion_agentes_ia_presentacion.html).
 - [Notebook del alumnado](notebook_alumnado.ipynb), con práctica común y retos A/B.
 
 ## Preparación
@@ -31,6 +31,3 @@ extractos didácticos y se indica su origen en la traza. Ollama debe estar dispo
 en ambos modos. `artifacts/traza_agente.json` guarda las llamadas a herramientas,
 sus resultados y la comprobación de citas. El cotejo de las afirmaciones se hace
 leyendo los pasajes originales.
-
-**Guion docente.** 25 minutos de teoría, 35 de práctica conjunta, 20 para elegir
-el reto A o B y 10 de cierre. La copia resuelta vive en `.instructor/`.

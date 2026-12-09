@@ -2,9 +2,8 @@
 
 **60 min** · 15 de teoría, 25 de notebook conjunto, 15 de reto y 5 de cierre.
 
-- [Presentación autocontenida](17_modelos_decision_ia_generativa_presentacion.html) y [fuente Quarto](presentacion.qmd).
+- [Presentación autocontenida](17_modelos_decision_ia_generativa_presentacion.html).
 - [Notebook del alumnado](notebook_alumnado.ipynb).
-- La copia resuelta del docente está en la carpeta local ignorada .instructor/17_modelos_decision_ia_generativa/.
 
 ## Preparación antes de clase
 

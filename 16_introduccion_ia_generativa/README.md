@@ -1,10 +1,7 @@
 # 16 · Introducción a la IA Generativa
 
-**30 min** · 22 min de teoría, 5 min de notebook conjunto y 3 min de cierre. Extraemos un dato de una llamada sintética y comprobamos el segmento citado antes de incorporarlo al borrador de auditoría. Los retos A y B se continúan después del bloque.
-
-- [Presentación autocontenida](16_introduccion_ia_generativa_presentacion.html) y [fuente Quarto](presentacion.qmd).
+- [Presentación autocontenida](16_introduccion_ia_generativa_presentacion.html).
 - [Notebook del alumnado](notebook_alumnado.ipynb).
-- El notebook resuelto del docente se guarda en la carpeta local ignorada `.instructor/16_introduccion_ia_generativa/`.
 
 ## Preparación antes de clase
 
@@ -76,7 +73,3 @@ Jupyter con el valor correspondiente de `AUDIT_HF_MODEL` antes de volver a ejecu
 En esta sesión la ruta es **notebook → Transformers → Qwen local**. Más adelante el router Python permitirá elegir el destino de la petición. El destino local servirá un modelo con Ollama o llama.cpp. El destino remoto llamará a Gemini con su propia clave de API.
 
 El borrador se genera en `artifacts/CALL-001_borrador_ia.json`. Si te falta la transcripción local de Voz, el notebook lee el respaldo distribuido con aquella sesión.
-
-## Preparación docente
-
-Antes de entrar, ejecuta una consulta completa con los pesos ya descargados. Para una demostración de contingencia con un modelo disponible en tu Ollama, usa el mismo contenido y la misma petición de la parte común en ese entorno. La parte de auditoría consiste en cotejar las citas y separar lo que declaró la persona del estado de la operación.

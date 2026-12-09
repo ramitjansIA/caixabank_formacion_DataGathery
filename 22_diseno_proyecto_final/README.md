@@ -4,7 +4,7 @@ Jueves 10 de diciembre de 2026 · 14:30–15:30
 
 La práctica se hace en Gradio. Procesamos las fuentes y generamos la ficha de CALL-002 desde la aplicación.
 
-- [Presentación autocontenida](22_diseno_proyecto_final_presentacion.html) y [fuente Quarto](presentacion.qmd)
+- [Presentación autocontenida](22_diseno_proyecto_final_presentacion.html)
 - [Aplicación Gradio](app.py), [criterio de revisión](expediente.py) y [notebook de apoyo](notebook_alumnado.ipynb)
 
 ## Arranque antes de clase
@@ -26,7 +26,3 @@ La práctica se hace en Gradio. Procesamos las fuentes y generamos la ficha de C
 5. **Expediente final.** Pulsa **Actualizar ficha** para consolidar las salidas. En una llamada nueva puedes asignar los segmentos que respaldan los campos. Descarga el JSON después de comprobar el estado. CALL-002 arranca con su transcripción sintética y se puede completar con el correo de ejemplo y RAG. Para probar Whisper con un WAV preparado, usa el de [CALL-001](../15_automatizacion_por_voz/recursos/CALL-001.wav).
 
 El notebook apoya los retos y permite probar el criterio con datos preparados. El **Reto A** parte de Gradio y compara k = 1 y k = 4 antes de ensayar la cláusula alternativa en Python. El **Reto B** aplica el criterio al proyecto propio.
-
-**Guion docente.** 15 minutos de teoría, 20 de práctica conjunta, 20 para A o B y 5 de cierre. La solución de ambos retos está en **.instructor/22_diseno_proyecto_final/**.
-
-Para volver a generar el HTML, ejecuta **quarto render presentacion.qmd** desde esta carpeta.

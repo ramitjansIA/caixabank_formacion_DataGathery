@@ -4,7 +4,7 @@ Jueves 10 de diciembre de 2026 · 12:30–13:30
 
 En CALL-002, una persona declara que alguien le pidió la contraseña de banca móvil por teléfono. Consultaremos el consejo público del Banco de España y los campos de registro que exige el procedimiento ficticio del caso. Haremos una llamada breve con contexto preparado por ID. Después recorreremos **Chunking, Index, Retrieval y Generation** en RAG con la misma pregunta y el mismo modelo.
 
-- [Presentación HTML](21_introduccion_practica_rag_presentacion.html) y [fuente Quarto](presentacion.qmd)
+- [Presentación HTML](21_introduccion_practica_rag_presentacion.html)
 - [Notebook del alumnado](notebook_alumnado.ipynb)
 - [Corpus de ejemplo](recursos/corpus.json), [servidor de Retrieval](servidor_rag.py) y [router de Generation](router_llm.py)
 
@@ -34,7 +34,3 @@ El router vive en el cliente. Envía a Gemini la pregunta y los pasajes. Usa dat
 Si el puerto es distinto, configura **AUDIT_RAG_URL** en el entorno del kernel o usa la URL nueva al consultar la API desde el reto. **AUDIT_OLLAMA_URL** configura la conexión a Ollama en el servidor y en el cliente. **AUDIT_EMBED_MODEL** se configura al iniciar el servidor y **AUDIT_OLLAMA_MODEL** en el cliente.
 
 La práctica escribe **artifacts/respuesta_rag.json** con los pasajes, las citas y la respuesta de cada ruta. El corpus usa extractos didácticos de publicaciones públicas y textos sintéticos del curso. Los campos de PROC-VISHING v2.0 son ficticios.
-
-## Renderizar la presentación
-
-    quarto render presentacion.qmd

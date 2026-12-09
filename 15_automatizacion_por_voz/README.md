@@ -38,19 +38,7 @@ en la práctica. El cuaderno lee el WAV como PCM y pasa las muestras al modelo.
 Si el audio de un proyecto viene en otro formato, expórtalo desde tu editor como
 WAV mono PCM de 16 bits a 16 kHz.
 
-## Guion de 60 minutos
-
-- 0–15: caso, síntesis frente a reconocimiento y diagramas. Pregunta qué cambia si
-  una frase interrogativa pasa a leerse como afirmación.
-- 15–20: comprobar que suena el WAV y ejecutar la inferencia. Si el entorno falla,
-  usar respaldo y reproducir el audio desde el equipo docente.
-- 20–40: explicar tabla, seleccionar un tramo, escucharlo y abrir el JSON.
-- 40–55: elegir A o B. A registra el importe y su grado de certeza. B comprueba
-  el primer segmento del proyecto o identifica qué audio y qué dato revisará.
-- 55–60: compartir una discrepancia y enlazar con el resumen de IA generativa.
-
-El artefacto común se guarda como `artifacts/CALL-001_transcripcion.json`. La revisión
-humana se guarda aparte. La copia docente resuelta se conserva bajo `.instructor/`.
+La transcripción se guarda en **artifacts/CALL-001_transcripcion.json**.
 
 ## Procedencia del audio
 

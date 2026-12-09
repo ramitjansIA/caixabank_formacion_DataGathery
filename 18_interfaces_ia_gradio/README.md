@@ -4,7 +4,7 @@
 evidencias y comprobar qué sostiene una propuesta de revisión. La práctica común vive
 en [app.py](app.py) y se ejecuta en el navegador.
 
-- [Presentación autocontenida](18_interfaces_ia_gradio_presentacion.html) y [fuente Quarto](presentacion.qmd).
+- [Presentación autocontenida](18_interfaces_ia_gradio_presentacion.html).
 
 ## Preparación antes de clase
 
@@ -135,7 +135,6 @@ git commit -m "Añade la interfaz de revisión del expediente"
 git push -u origin HEAD
 ```
 
-Las soluciones docentes están bajo `.instructor/`.
 
 ## Referencias
 
