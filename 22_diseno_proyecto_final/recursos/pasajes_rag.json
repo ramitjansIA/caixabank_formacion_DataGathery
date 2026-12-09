@@ -1,0 +1,46 @@
+{
+  "origen": "Salida guardada del Retrieval · sesión 21",
+  "k": 4,
+  "pasajes": [
+    {
+      "titulo": "Vishing: llamada telefónica no deseada",
+      "fuente": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+      "version": "Extracto didáctico · 2026-12-07",
+      "tipo": "publicacion",
+      "id": "BDE-VISHING-02",
+      "texto": "Ante una llamada sospechosa de vishing, el Banco de España aconseja colgar y llamar al número oficial de la compañía para contrastar lo sucedido.",
+      "documento": "BDE-VISHING",
+      "score": 0.6385273916649589
+    },
+    {
+      "titulo": "Registro de incidentes de voz",
+      "fuente": "Procedimiento sintético del curso · PROC-VISHING",
+      "version": "2.0",
+      "tipo": "procedimiento",
+      "id": "PROC-VISHING-01",
+      "texto": "Ante una petición de contraseña de banca móvil en una llamada sospechosa, el auditor debe registrar el identificador de la llamada, el intervalo del fragmento y la credencial solicitada. Debe anotar si la persona declara haberla facilitado. Se registra el tipo de credencial, sin copiar el secreto.",
+      "documento": "PROC-VISHING",
+      "score": 0.6356761814595815
+    },
+    {
+      "titulo": "Vishing: llamada telefónica no deseada",
+      "fuente": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+      "version": "Extracto didáctico · 2026-12-07",
+      "tipo": "publicacion",
+      "id": "BDE-VISHING-01",
+      "texto": "El Banco de España explica que el vishing busca obtener datos personales o bancarios mediante una llamada en la que se suplanta a alguien de confianza.",
+      "documento": "BDE-VISHING",
+      "score": 0.6043082503770674
+    },
+    {
+      "titulo": "Transcripción de CALL-002",
+      "fuente": "Caso sintético del curso · sesión de modelos de decisión",
+      "version": "1.0",
+      "tipo": "transcripcion",
+      "id": "CALL-002-S2",
+      "texto": "La persona declara que durante la llamada sospechosa le pidieron explícitamente la contraseña de su banca móvil. Segmento 2, 5–11 s.",
+      "documento": "CALL-002",
+      "score": 0.6038545331689382
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+artifacts/
+.quarto/
+.ipynb_checkpoints/
+

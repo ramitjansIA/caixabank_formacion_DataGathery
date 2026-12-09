@@ -1,0 +1,32 @@
+{
+  "audio_sha256": "e4df9d85c55b583dd1745d2c75da498970ece0805f4121c0152ba77aacfb7e45",
+  "motor": "faster-whisper",
+  "modelo": "base",
+  "idioma": "es",
+  "segmentos": [
+    {
+      "id": 1,
+      "inicio_s": 0,
+      "fin_s": 5,
+      "texto": "Buenos días. Aquí atención al cliente. ¿En qué puedo ayudarle?"
+    },
+    {
+      "id": 2,
+      "inicio_s": 5,
+      "fin_s": 11,
+      "texto": "Ayer recibí una llamada sospechosa en el aviso del móvil aparecía en 15 euros con 50."
+    },
+    {
+      "id": 3,
+      "inicio_s": 11,
+      "fin_s": 14,
+      "texto": "¿De acuerdo? Confirmó la operación."
+    },
+    {
+      "id": 4,
+      "inicio_s": 14,
+      "fin_s": 19,
+      "texto": "No, no confirmé la operación. Después envíé un correo con la hora de la llamada."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "herramienta": "leer_articulo",
+  "origen": "Salida guardada de la sesión 20 · extracto didáctico",
+  "url": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+  "captura_utc": "2026-12-07T18:13:10.794203+00:00",
+  "pasaje": {
+    "id": "vishing-web-11",
+    "texto": "El Banco de España aconseja colgar si la llamada parece sospechosa y contactar con la compañía mediante su número oficial."
+  }
+}

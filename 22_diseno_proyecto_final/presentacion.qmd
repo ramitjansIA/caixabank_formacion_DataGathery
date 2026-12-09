@@ -1,0 +1,195 @@
+---
+title: "Diseño del proyecto final"
+subtitle: "De las piezas del curso a un expediente revisable"
+output-file: "22_diseno_proyecto_final_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## ¿Está CALL-002 listo para revisión?
+
+En un correo de seguimiento, una persona vincula su aviso al expediente **AUD-2026-017**. En la llamada declara que le pidieron la contraseña de banca móvil.
+
+::: {.design-grid}
+::: {}
+**Qué necesita revisar el auditor**
+
+Qué se declaró, dónde aparece en la llamada y qué campos pide el procedimiento aplicable.
+:::
+
+::: {}
+**Qué debe mostrar el sistema**
+
+Cada evidencia con su referencia y los campos que siguen pendientes.
+:::
+:::
+
+
+## Un expediente reúne las piezas del curso
+
+::: {.design-grid .flow-input}
+::: {}
+**Correo**
+
+Vincula el mensaje al expediente y a la llamada.
+:::
+::: {}
+**Voz y Kev**
+
+Transcripción con intervalos. Kev puede señalar segmentos para revisar.
+:::
+::: {}
+**Agente**
+
+Localiza un pasaje público y conserva el enlace.
+:::
+::: {}
+**RAG**
+
+Busca la cláusula interna y conserva su versión.
+:::
+:::
+
+::: {.design-join}
+**↓ Evidencias del expediente**
+:::
+
+::: {.design-grid}
+::: {}
+**Python**
+
+Prepara una ficha con las referencias y marca qué evidencia falta.
+:::
+::: {}
+**Gradio**
+
+Lee la ficha y muestra las fuentes y los pendientes a la persona revisora.
+:::
+:::
+
+
+## Define qué dato sustenta cada control
+
+::: {.design-table}
+| Control de la práctica | Referencia que permite comprobarlo |
+|:---|:---|
+| Correo del expediente | **Message-ID**, identificador del expediente y de la llamada |
+| Credencial solicitada | **CALL-002-S2**, 5–11 s |
+| Declaración sobre si facilitó la credencial | **CALL-002-S3**, 11–16 s |
+| Cláusula aplicable al registro | **PROC-VISHING-01**, versión **2.0** |
+:::
+
+::: {.focus}
+El pasaje público del Banco de España acompaña la revisión como orientación. La cláusula interna define los campos del registro.
+:::
+
+
+## De las evidencias a la revisión humana
+
+::: {.design-split}
+::: {}
+**Python** comprueba vínculos, referencias y versiones.
+
+**La persona revisora** abre los textos y decide si respaldan el registro.
+
+**Listo para revisión** indica que la ficha reúne lo necesario para ese cotejo.
+:::
+::: {.design-figure}
+![](recursos/gradio-revision.png){fig-alt="Mesa de revisión de CALL-002 con el pestañas de evidencias y los controles del expediente."}
+
+*Mesa de revisión de CALL-002 · Práctica de esta sesión.*
+:::
+:::
+
+
+## Dos entradas para probar el diseño
+
+::: {.design-grid}
+::: {}
+**Expediente con los pasajes necesarios**
+
+La llamada incluye S2 y S3. RAG recuperó la cláusula v2.0.
+
+**Esperamos** · Listo para revisión.
+:::
+
+::: {}
+**Expediente sin CALL-002-S3**
+
+La solicitud sigue en S2. Falta la declaración sobre si la persona facilitó la credencial.
+
+**Esperamos** · Pendiente de evidencia.
+:::
+:::
+
+::: {.focus}
+En ambos casos se conservan las referencias disponibles para reconstruir el resultado.
+:::
+
+
+## Parte común en Gradio
+
+::: {.design-grid}
+::: {}
+**Procesa fuentes**
+
+Actualiza el artículo y lee un correo sintético. Usa CALL-002 para Kev. Graba o sube audio para probar Whisper.
+:::
+::: {}
+**Ejecuta el agente**
+
+Edita la pregunta y abre la traza. Comprueba qué herramienta eligió y qué fuente usó.
+:::
+::: {}
+**Consulta RAG**
+
+Cambia la Query o el **Top-k**. Haz la búsqueda, genera una respuesta y revisa los pasajes enviados al LLM.
+:::
+::: {}
+**Actualiza la ficha**
+
+Consolida las salidas para la llamada activa. Comprueba las referencias, descarga el JSON y escucha el borrador con Piper.
+:::
+:::
+
+
+## Elige tu reto
+
+::: {.design-grid}
+::: {}
+**Reto A · Mismo ID, otra versión**
+
+Compara **Top-k = 1** y **Top-k = 4** en Gradio. Después prueba en Python qué pasa si llega el mismo ID con otra versión. Usa el desplegable del notebook.
+:::
+::: {}
+**Reto B · Tu proyecto**
+
+Elige una decisión y dos controles. Prepara dos entradas y ejecuta tu criterio en ambas. Identifica qué conectarías primero a la interfaz.
+:::
+:::
+
+
+## La ficha pasa al proyecto integrador
+
+1. Guarda en Git el criterio y dos entradas compartibles.
+2. Identifica qué evidencia debe abrir primero la persona revisora.
+3. Lleva los dos casos al proyecto integrador y decide qué resultado conviene presentar a la persona revisora.
+
+
+## Material de referencia
+
+- [Interfaces de IA con Gradio](../18_interfaces_ia_gradio/README.md) · Captura de la interfaz y segmentos de audio.
+- [Automatizaciones de correos electrónicos](../19_automatizaciones_correos_electronicos/README.md) · Lectura de mensajes y vinculación al expediente.
+- [Introducción a los agentes de IA](../20_introduccion_agentes_ia/README.md) · Transcripción sintética de CALL-002 y traza de consulta pública.
+- [Introducción práctica al RAG](../21_introduccion_practica_rag/README.md) · Recuperación de PROC-VISHING v2.0 y metadatos de los pasajes.

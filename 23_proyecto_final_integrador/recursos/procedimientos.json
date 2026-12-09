@@ -1,0 +1,36 @@
+[
+  {
+    "id": "PROC-COM",
+    "titulo": "Conciliación de devoluciones de comisiones",
+    "fuente": "Procedimiento ficticio del curso",
+    "version": "2.0",
+    "tipo": "procedimiento",
+    "chunks": [
+      {
+        "id": "PROC-COM-01",
+        "texto": "Vincula abonos con devoluciones aprobadas mediante la referencia exacta. Suma los abonos vinculados y compara con el importe aprobado. Distingue abono parcial, exceso, ausencia de abono y suma coincidente."
+      },
+      {
+        "id": "PROC-COM-02",
+        "texto": "Si varios abonos vinculados comparten fecha e importe, marca posible duplicado para revisar. Conserva todos los registros en los totales. Deja sin vincular los abonos con referencia vacía o desconocida y conserva su fila de origen."
+      },
+      {
+        "id": "PROC-COM-03",
+        "texto": "La persona auditora selecciona qué observaciones traslada al cierre, consulta las filas de origen y documenta el siguiente paso. Un candidato a duplicado requiere comprobar su origen y no se confirma a partir de la coincidencia."
+      }
+    ]
+  },
+  {
+    "id": "PROC-RECL",
+    "titulo": "Seguimiento de expedientes de reclamación",
+    "fuente": "Ejemplo sintético del curso",
+    "version": "1.0",
+    "tipo": "procedimiento",
+    "chunks": [
+      {
+        "id": "PROC-RECL-01",
+        "texto": "Las reclamaciones se organizan por número de expediente y fecha de entrada. El registro conserva el canal de recepción."
+      }
+    ]
+  }
+]

@@ -1,0 +1,304 @@
+---
+title: "Introducción práctica al RAG"
+subtitle: "Del expediente a una respuesta con evidencias"
+output-file: "21_introduccion_practica_rag_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    html-math-method: mathml
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## Una llamada, dos preguntas
+
+::: {.rag-grid .two}
+::: {}
+**Consejo público**
+
+La persona de CALL-002 relata que alguien le pidió la contraseña de banca móvil por teléfono. ¿Qué aconseja el Banco de España ante una llamada así?
+:::
+
+::: {}
+**Registro de auditoría**
+
+¿Qué campos debe registrar el auditor según PROC-VISHING v2.0, el procedimiento ficticio del caso?
+:::
+:::
+
+::: {.focus}
+Para revisar la respuesta necesitaremos el segmento de la llamada, la publicación y la versión del procedimiento.
+:::
+
+
+## Tres formas de aportar información
+
+::: {.rag-grid .three}
+::: {}
+**Fine-tuning**
+
+Entrenamos un adaptador LoRA con ejemplos. En la consulta, el modelo responde con ese ajuste y sin pasajes adjuntos.
+:::
+
+::: {}
+**Capa contextual directa**
+
+La aplicación elige los pasajes por ID y los adjunta a la pregunta. El generador usa el modelo base.
+:::
+
+::: {}
+**RAG**
+
+El Retriever busca pasajes para la Query y la aplicación los adjunta. El generador usa el mismo modelo base.
+:::
+:::
+
+::: {.focus}
+Del ajuste más fijo a la evidencia más dinámica. Pesos aprendidos → pasajes elegidos → pasajes recuperados para cada Query.
+:::
+
+
+## Qué puede cambiar cuando cambia un procedimiento
+
+::: {.rag-grid .three}
+::: {}
+**Fine-tuning**
+
+El adaptador se quedó con ejemplos de v2.0. Si queremos incorporar otra versión al ajuste, hay que preparar ejemplos nuevos y volver a ajustar y comprobar.
+:::
+
+::: {}
+**Capa contextual directa**
+
+La aplicación puede adjuntar la nueva versión en la siguiente llamada, si conoce el pasaje o el identificador que debe elegir.
+:::
+
+::: {}
+**RAG**
+
+Se actualiza el Index con la versión nueva. En cada consulta, el Retriever vuelve a elegir. Conviene conservar las versiones y usar sus metadatos cuando la consulta las distingue.
+:::
+:::
+
+
+## Cómo llega una evidencia al LLM
+
+::: {.rag-split .workflow}
+::: {.workflow-guide}
+::: {}
+**Preprocessing · Preparamos el Index**
+
+1. Dividimos la publicación, la llamada y el procedimiento en **Chunks**.
+2. BGE-M3 calcula sus **Embeddings**. El **Index** guarda cada vector con su texto, ID y versión.
+:::
+
+::: {}
+**Runtime · Preguntamos por CALL-002**
+
+1. BGE-M3 convierte la **Query** en un vector. El **Retriever** busca en el **Index** y devuelve el **Top-k**, que puede incluir **PROC-VISHING-01**.
+2. En **Generation**, el LLM recibe la pregunta y el texto de los pasajes recuperados, con sus referencias.
+:::
+:::
+
+::: {.rag-figure}
+![](recursos/rag-workflow-huggingface.png){fig-alt="Diagrama RAG. Arriba, Chunking y Embeddings alimentan el Index. Abajo, el Retriever busca el Top-k y reúne los pasajes con la pregunta para que el LLM genere la respuesta."}
+
+[Hugging Face Cookbook · RAG Workflow](https://huggingface.co/learn/cookbook/en/advanced_rag)
+:::
+:::
+
+
+## Qué guarda un Chunk
+
+::: {.rag-grid .two}
+::: {}
+**Texto**
+
+Un pasaje con sentido por sí solo. Aquí conservamos una recomendación, un segmento de la llamada o una cláusula del procedimiento.
+:::
+
+::: {}
+**Metadatos**
+
+ID, documento, fuente, tipo y versión. Permiten buscar el original, distinguir una publicación de un procedimiento y comprobar la versión citada.
+:::
+:::
+
+::: {.focus}
+**PROC-VISHING-01 · v2.0** reúne los campos que se deben registrar cuando se solicita una credencial por teléfono.
+:::
+
+
+## Cómo ordena los pasajes el Retriever
+
+::: {.rag-grid .three}
+::: {}
+**Embedding**
+
+BGE-M3 representa la **Query** y cada **Chunk** mediante vectores.
+:::
+
+::: {}
+**Similitud coseno**
+
+Comparamos direcciones. Con vectores normalizados, basta su producto escalar.
+:::
+
+::: {}
+**Top-k**
+
+Ordenamos las similitudes y enviamos los primeros *k* pasajes.
+:::
+:::
+
+$$
+\operatorname{cos}(q,d)=\frac{q \cdot d}{\lVert q\rVert\lVert d\rVert}
+$$
+
+::: {.focus}
+Un pasaje puede ser parecido a la pregunta y pertenecer a otra versión. Comprueba el texto y sus metadatos.
+:::
+
+
+## Pros y contras de las tres rutas
+
+::: {.rag-table .pros}
+| Enfoque | Pros | Contras |
+|:---|:---|:---|
+| **Fine-tuning directo** | Estabiliza formato o comportamiento para una tarea repetida. Puede generar sin buscar documentos. | Preparar ejemplos y ajustar tiene coste. Actualizar hechos exige volver a comprobar el modelo. Sin pasajes, falta una traza documental en la consulta. |
+| **Capa contextual directa** | Fuentes explícitas y fáciles de revisar si ya conocemos los IDs. | La aplicación debe seleccionar y mantener los pasajes. El prompt crece si adjunta todo. |
+| **RAG** | Busca para cada Query en un corpus mayor. Conserva referencias de los pasajes que devuelve. | Hay que mantener el Index. El Retriever puede omitir el pasaje clave o recuperar una versión equivocada. |
+:::
+
+
+## El servidor busca y el cliente genera
+
+::: {.rag-grid .three}
+::: {}
+**Notebook**
+
+Envía IDs en la ruta directa o Query y k en RAG. Recibe el texto y sus referencias.
+:::
+
+::: {}
+**Servidor de Retrieval**
+
+Busca los pasajes en el Index con BGE-M3. Devuelve los resultados con su similitud y metadatos.
+:::
+
+::: {}
+**Router del cliente**
+
+Envía la pregunta y los pasajes a Qwen mediante Ollama o a Gemini con tu clave.
+:::
+:::
+
+::: {.focus}
+Para comparar las dos rutas, mantenemos la misma pregunta, instrucciones y modelo. Cambiamos cómo se seleccionan los pasajes.
+:::
+
+
+## Parte común en el notebook
+
+::: {.rag-grid .two}
+::: {}
+**Contexto directo**
+
+Haz una llamada breve al LLM con dos pasajes seleccionados por ID.
+:::
+
+::: {}
+**Preprocessing**
+
+Inspecciona los Chunks y metadatos del procedimiento que se usó para construir el Index.
+:::
+
+::: {}
+**Retrieval**
+
+Consulta el Index. Compara los pasajes de **Top-k = 1** y **Top-k = 4** antes de generar.
+:::
+
+::: {}
+**Generation**
+
+Envía los pasajes al mismo LLM. Coteja sus respuestas con el texto fuente y guarda la traza.
+:::
+:::
+
+
+## Qué evidencia llegó en cada ruta
+
+::: {.rag-table}
+| Ruta | Consejo público | Relato de la llamada | Procedimiento |
+|:---|:---|:---|:---|
+| Capa contextual directa | BDE-VISHING-02 | CALL-002-S2 | — |
+| RAG · Top-k = 1 | BDE-VISHING-02 | — | — |
+| RAG · Top-k = 4 | BDE-VISHING-02 | CALL-002-S2 | PROC-VISHING-01 |
+:::
+
+::: {.focus}
+Para cotejar los campos de registro necesitamos el texto de PROC-VISHING v2.0. En esta búsqueda, el pasaje aparece en segundo lugar.
+:::
+
+
+## Cómo comprobar la respuesta del RAG
+
+::: {.rag-grid .two}
+::: {}
+**Cobertura**
+
+Comprueba si llegó el pasaje que respalda el consejo, el relato de la llamada y los campos del procedimiento.
+:::
+
+::: {}
+**Citas**
+
+Lee el texto de cada pasaje citado. Comprueba si sostiene la afirmación y si pertenece a la versión que se pidió.
+:::
+:::
+
+::: {.focus}
+Si falta la cláusula, busca una abstención. Si la cláusula llegó, coteja al menos un campo del registro con su texto.
+:::
+
+
+## Elige tu reto
+
+::: {.rag-grid .two}
+::: {}
+**Reto A · CALL-002**
+
+Reescribe una **Query** para localizar PROC-VISHING v2.0 con k = 1. Compara los resultados y explica qué parte de la pregunta puedes responder con cada uno.
+:::
+
+::: {}
+**Reto B · Tu proyecto**
+
+Indexa tus propios documentos. Define una consulta con evidencia conocida y otra con un dato ausente. Usa las citas y metadatos para revisar qué ocurrió.
+:::
+:::
+
+
+## Del notebook al diseño del proyecto
+
+1. Conserva una respuesta que se pueda reconstruir a partir de su **Query**, sus fuentes y sus versiones.
+2. Sube el notebook y las fuentes compartibles a tu repositorio en un commit que explique qué probaste.
+3. Lleva una pregunta respondible y una con evidencia ausente a la sesión de diseño del proyecto.
+
+
+## Referencias
+
+- Lewis et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. [Artículo original](https://arxiv.org/abs/2005.11401)
+- Hugging Face. [Advanced RAG · RAG Workflow](https://huggingface.co/learn/cookbook/en/advanced_rag) y [PEFT · LoRA](https://huggingface.co/docs/peft/main/conceptual_guides/lora)
+- Banco de España. [Vishing](https://clientebancario.bde.es/pcb/es/blog/vishing.html) y [medidas contra el fraude por teléfono](https://clientebancario.bde.es/pcb/es/blog/estas-son-las-nuevas-medidas-para-combatir-los-fraudes-por-telefono.html)
+- Ollama. [Embeddings API](https://docs.ollama.com/api/embed), [Chat API](https://docs.ollama.com/api/chat), [BGE-M3](https://ollama.com/library/bge-m3) y [Qwen3.5](https://ollama.com/library/qwen3.5)
+- Google. [Gemini Generate Content](https://ai.google.dev/api/generate-content)

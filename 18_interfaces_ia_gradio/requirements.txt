@@ -1,0 +1,7 @@
+gradio==6.33.0
+beautifulsoup4>=4.12,<5
+faster-whisper==1.2.1
+av==16.1.0
+piper-tts==1.9.0
+torch>=2.6,<3
+transformers>=5.26,<6

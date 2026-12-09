@@ -1,0 +1,56 @@
+[
+  {
+    "id": "CALL-002",
+    "titulo": "Transcripción de CALL-002",
+    "fuente": "Caso sintético del curso · sesión de modelos de decisión",
+    "version": "1.0",
+    "tipo": "transcripcion",
+    "chunks": [
+      {"id": "CALL-002-S1", "texto": "La persona relata que recibió una llamada sospechosa el día anterior. Segmento 1, 0–5 s."},
+      {"id": "CALL-002-S2", "texto": "La persona declara que durante la llamada sospechosa le pidieron explícitamente la contraseña de su banca móvil. Segmento 2, 5–11 s."},
+      {"id": "CALL-002-S3", "texto": "La persona relata que terminó la llamada sin facilitar la contraseña. Segmento 3, 11–16 s."}
+    ]
+  },
+  {
+    "id": "BDE-VISHING",
+    "titulo": "Vishing: llamada telefónica no deseada",
+    "fuente": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+    "version": "Extracto didáctico · 2026-12-07",
+    "tipo": "publicacion",
+    "chunks": [
+      {"id": "BDE-VISHING-01", "texto": "El Banco de España explica que el vishing busca obtener datos personales o bancarios mediante una llamada en la que se suplanta a alguien de confianza."},
+      {"id": "BDE-VISHING-02", "texto": "Ante una llamada sospechosa de vishing, el Banco de España aconseja colgar y llamar al número oficial de la compañía para contrastar lo sucedido."}
+    ]
+  },
+  {
+    "id": "PROC-VISHING",
+    "titulo": "Registro de incidentes de voz",
+    "fuente": "Procedimiento sintético del curso · PROC-VISHING",
+    "version": "2.0",
+    "tipo": "procedimiento",
+    "chunks": [
+      {"id": "PROC-VISHING-01", "texto": "Ante una petición de contraseña de banca móvil en una llamada sospechosa, el auditor debe registrar el identificador de la llamada, el intervalo del fragmento y la credencial solicitada. Debe anotar si la persona declara haberla facilitado. Se registra el tipo de credencial, sin copiar el secreto."},
+      {"id": "PROC-VISHING-02", "texto": "El registro distingue hechos declarados, evidencias cotejadas y puntos sin confirmar. Si falta un dato, se marca como no consta y se conserva la referencia de la evidencia disponible."}
+    ]
+  },
+  {
+    "id": "BDE-MEDIDAS",
+    "titulo": "Medidas contra el fraude por teléfono",
+    "fuente": "https://clientebancario.bde.es/pcb/es/blog/estas-son-las-nuevas-medidas-para-combatir-los-fraudes-por-telefono.html",
+    "version": "Extracto didáctico · 2026-12-07",
+    "tipo": "publicacion",
+    "chunks": [
+      {"id": "BDE-MEDIDAS-01", "texto": "El artículo describe el bloqueo de llamadas de origen internacional identificadas con numeración española, con una excepción para la itinerancia internacional."}
+    ]
+  },
+  {
+    "id": "PROC-CORREO",
+    "titulo": "Registro de correos de seguimiento",
+    "fuente": "Procedimiento sintético del curso · PROC-CORREO",
+    "version": "1.1",
+    "tipo": "procedimiento",
+    "chunks": [
+      {"id": "PROC-CORREO-01", "texto": "Para vincular un correo de seguimiento se guarda el Message-ID y el SHA-256 del adjunto. Si el correo carece de referencia al caso o a la llamada se deja pendiente de revisión."}
+    ]
+  }
+]

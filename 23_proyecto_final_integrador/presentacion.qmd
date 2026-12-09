@@ -1,0 +1,142 @@
+---
+title: "Proyecto Final Integrador"
+subtitle: "De dos ficheros Excel a una reunión de cierre"
+output-file: "23_proyecto_final_integrador_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## ¿Qué devoluciones requieren investigación?
+
+::: {.final-grid}
+::: {}
+**Aprobaciones**
+
+La devolución **DEV-001** se autorizó por **45 €**. El fichero de aprobaciones identifica la operación y la fecha.
+:::
+::: {}
+**Abonos**
+
+El extracto registra **30 €** asociados a **DEV-001**. Hay **15 € de diferencia** en los datos aportados.
+:::
+:::
+
+::: {.focus}
+Para la reunión de cierre, necesitaremos la cifra, las filas que la respaldan y el siguiente paso.
+:::
+
+
+## Del procedimiento a la revisión
+
+::: {.final-grid .four}
+::: {}
+**Agente**
+
+Elige las herramientas y propone un siguiente paso.
+:::
+::: {}
+**RAG**
+
+Recupera el criterio de **PROC-COM v2.0**.
+:::
+::: {}
+**Python**
+
+Cruza la referencia y concilia los importes en céntimos.
+:::
+::: {}
+**Auditor**
+
+Abre las filas, elige observaciones y escribe una nota.
+:::
+:::
+
+::: {.focus}
+Gradio reúne los resultados y genera Excel y PowerPoint a partir de la misma revisión.
+:::
+
+
+## Un mismo cruce, distintas señales
+
+::: {.final-table}
+| Caso | Qué muestran los ficheros | Siguiente comprobación |
+|:---|:---|:---|
+| **DEV-001** | 45 € aprobados · 30 € vinculados | Buscar un abono complementario |
+| **DEV-002** | Dos abonos de 20 € en la misma fecha · 20 € aprobados | Cotejar los dos justificantes |
+| **DEV-005** | Abonos de 20 € y 30 € · 50 € aprobados | Verificar que ambas filas corresponden a la devolución |
+| **AB-109** | Abono de 10 € con referencia vacía | Localizar el identificador de devolución |
+:::
+
+
+## Una revisión, dos documentos
+
+::: {.final-grid}
+::: {}
+**Excel · Papel de trabajo**
+
+Filtra las señales. Abre las hojas de origen y comprueba la fórmula y las filas de cada diferencia.
+:::
+::: {}
+**PowerPoint · Reunión de cierre**
+
+Presenta el alcance, las observaciones seleccionadas y el siguiente paso. Los importes se calculan a partir de la misma conciliación.
+:::
+:::
+
+::: {.final-grid .previews}
+::: {}
+![](recursos/excel-ejemplo.png){fig-alt="Hoja de conciliación con diferencias, estados y filas de origen"}
+:::
+::: {}
+![](recursos/powerpoint-ejemplo.png){fig-alt="Diapositiva de cierre que muestra solo las observaciones seleccionadas y sus filas de origen"}
+:::
+:::
+
+::: {.focus}
+En ambos documentos, **DEV-001** lleva a **Aprobaciones!A2** y **Abonos!A2**.
+:::
+
+
+## Parte común en Gradio
+
+1. Ejecuta el agente y abre los pasajes del procedimiento y el resultado del cruce.
+2. Coteja DEV-001 y DEV-002. Elige las observaciones que llevarías al cierre.
+3. Escribe una nota de revisión y descarga el Excel y el PowerPoint.
+4. Abre ambos archivos. Sigue una diferencia de la diapositiva hasta su fila de origen.
+
+
+## Termina tu proyecto
+
+::: {.final-grid}
+::: {}
+**Deja un recorrido ejecutable**
+
+Carga una entrada, ejecuta el flujo y muestra un resultado. Guarda un segundo caso que compruebe un dato ausente o una excepción.
+:::
+::: {}
+**Prepara algo que puedas enseñar**
+
+Elige una pantalla o un archivo que le sirva a quien lo va a revisar. Identifica qué fuente respalda una de sus afirmaciones.
+:::
+:::
+
+
+## Ágora y dudas
+
+1. Si quieres compartir tu proyecto, muestra una entrada y el resultado que genera.
+2. Elige una afirmación del resultado y abre su evidencia.
+3. Cuenta una decisión que tomaste o plantea una duda que podamos revisar juntos.
+
+
+## Gracias {.final-thanks}

@@ -1,0 +1,331 @@
+---
+title: "Interfaces de IA con Gradio"
+subtitle: "Una mesa de revisión para el expediente de auditoría"
+output-file: "18_interfaces_ia_gradio_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## El expediente AUD-2026-017
+
+::: {.flow}
+::: {}
+**Evidencias web**
+
+Consulta las alertas guardadas. Si repites una captura, comprueba cuándo y de dónde viene.
+:::
+::: {}
+**Llamadas**
+
+Escucha la llamada sintética o graba otra. Localiza el fragmento que quieres revisar.
+:::
+::: {}
+**Consulta y revisión**
+
+Pregunta por lo que consta en la llamada. Inspecciona la cita de Qwen y la propuesta de Kev.
+:::
+:::
+
+::: {.focus}
+En CALL-001, ¿qué afirma haber enviado la persona después de la llamada? ¿Consta que le pidieran su contraseña?
+:::
+
+
+## Qué ocurre al pulsar un botón
+
+::: {.flow .four}
+::: {}
+**1 · Componente**
+
+Un selector aporta el caso. Un botón inicia la comprobación.
+:::
+::: {}
+**2 · Evento**
+
+`.click()` conecta el botón con una función y declara sus entradas.
+:::
+::: {}
+**3 · Función Python**
+
+Lee el caso y consulta Kev por HTTP.
+:::
+::: {}
+**4 · Salidas**
+
+Gradio actualiza la propuesta, las puntuaciones y el contexto mostrado.
+:::
+:::
+
+::: {.focus}
+`gr.Blocks` organiza la pantalla y define qué datos pasan entre los componentes y Python.
+:::
+
+::: {.sources}
+[Documentación de Gradio Blocks](https://gradio.app/docs/gradio/blocks).
+:::
+
+
+## El contrato entre el botón y Python
+
+::: {.gradio-code}
+```python
+classify.click(
+    classify_call,
+    inputs=[call, kev_english],
+    outputs=[proposal, scores, kev_context, kev_origin, decision],
+    api_name="decidir",
+)
+```
+:::
+
+::: {.gradio-table}
+| Entrada de la función | Qué devuelve la función |
+|:---|:---|
+| `call` identifica la llamada y contiene sus segmentos. | Cuatro salidas visibles y un objeto `decision` para la revisión. |
+| `kev_english` recoge el texto preparado para el audio propio. | Cada valor devuelto actualiza el componente que ocupa esa posición. |
+:::
+
+
+## Estado de sesión, modelos y archivos
+
+::: {.gradio-table}
+| Qué conserva la app | Dónde vive | Ejemplo |
+|:---|:---|:---|
+| Contexto de trabajo | Estado de la sesión de Gradio | Llamada activa, segmentos y última decisión. |
+| Modelos ya cargados | Memoria del proceso Python | faster-whisper, Qwen y Piper se reutilizan entre consultas. |
+| Evidencia guardada | Archivo en disco | La recaptura registra título, URL, fecha y hash del HTML. |
+:::
+
+::: {.focus}
+Al cambiar de llamada se limpian las salidas anteriores. Así puedes identificar a qué caso corresponde cada resultado.
+:::
+
+::: {.sources}
+[Estado en Gradio Blocks](https://gradio.app/guides/state-in-blocks).
+:::
+
+
+## Un botón para cada operación
+
+::: {.gradio-table}
+| Acción | Dónde se ejecuta | Qué ves al terminar |
+|:---|:---|:---|
+| Actualizar el artículo | Python consulta el Banco de España | Título actual y comparación con la última captura en directo. |
+| Transcribir o dictar | faster-whisper, dentro de la app | Segmentos de evidencia o una pregunta editable. |
+| Preguntar | Qwen local, dentro de la app | Borrador y fragmentos citados. |
+| Evaluar la señal | Kev, en otro servidor local | Opciones puntuadas y acción propuesta por Python. |
+| Escuchar el borrador | Piper, dentro de la app | Audio reproducible en el navegador. |
+:::
+
+::: {.focus}
+La primera consulta carga el modelo. Si falla una operación, puedes seguir consultando los datos ya cargados.
+:::
+
+::: {.sources}
+[Colas en Gradio](https://gradio.app/guides/queuing).
+:::
+
+
+## Dos usos del micrófono
+
+::: {.flow .two}
+::: {}
+**Audio de evidencia**
+
+En **Llamadas → Audio propio**, graba una escena sintética. Escúchala y pulsa **Transcribir con faster-whisper**. El resultado pasa al contexto como segmentos con marcas de tiempo.
+:::
+::: {}
+**Dictado de la pregunta**
+
+En **Consulta y revisión**, dicta lo que quieres preguntar. **Pasar dictado a texto** rellena el campo de pregunta para que puedas corregirlo antes de enviarlo.
+:::
+:::
+
+::: {.focus}
+**Escuchar el borrador** hace el recorrido inverso: Piper convierte el texto de Qwen en audio.
+:::
+
+::: {.sources}
+[Gradio Audio](https://gradio.app/docs/gradio/audio) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [API de Piper](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md).
+:::
+
+
+## ¿La cita respalda la respuesta?
+
+**Pregunta** · ¿Qué dice la persona que envió después?
+
+::: {.gradio-table}
+| Contexto enviado | Borrador observado | Cotejo humano |
+|:---|:---|:---|
+| Con el segmento `[4]` | Qwen identifica el correo electrónico y cita `[4]`. | El fragmento afirma que envió un correo con la hora de la llamada. |
+| Sin el segmento `[4]` | Qwen interpreta «Confirmación» como tipo de mensaje y cita `[3]`. | El fragmento habla de confirmar una operación. La cita existe, pero no respalda esa respuesta. |
+:::
+
+::: {.focus}
+La app verifica que el ID citado pertenece al contexto enviado. Tú compruebas si el fragmento respalda la afirmación.
+:::
+
+::: {.sources}
+Ensayo de aula con CALL-001 y [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct).
+:::
+
+
+## El arranque local
+
+::: {.gradio-code}
+```bash
+# macOS o Linux, desde 18_interfaces_ia_gradio
+./.venv/bin/python app.py
+```
+:::
+
+::: {.flow .two}
+::: {}
+**Gradio · 127.0.0.1:7860**
+
+Abre la interfaz en el navegador. Si faltan Gradio o Piper, comprueba qué intérprete estás ejecutando.
+:::
+::: {}
+**Kev · 127.0.0.1:8008**
+
+Arranca Kev en otra terminal desde su carpeta. Comprueba que responde en `/v1/models` antes de evaluar la señal.
+:::
+:::
+
+
+## Parte común en app.py
+
+::: {.gradio-table}
+| Minutos | Acción en la interfaz | Qué seguimos en el código |
+|:---|:---|:---|
+| 15–20 | Abre la app y selecciona CALL-001. | Componentes iniciales, `call` y evento del selector. |
+| 20–27 | Abre el histórico y actualiza el artículo. | Petición a una URL, título extraído y escritura del JSON. |
+| 27–35 | Transcribe CALL-001 y graba un audio propio. | Eventos de audio, transcripción y opciones de contexto. |
+| 35–50 | Pregunta, reproduce el borrador y compara CALL-001 con CALL-002. | Contexto de Qwen, referencias, API de Kev y regla Python. |
+:::
+
+
+## El histórico web y la captura en directo
+
+::: {.gradio-split}
+::: {}
+**Histórico simulado**
+
+Compara la selección de Web I con la segunda captura didáctica de Web II. Distingue añadido, modificado y no observado.
+
+**Captura en directo**
+
+Vuelve a consultar un artículo de vishing. Compara su título con la última captura directa, si existe.
+:::
+::: {.gradio-image}
+![](recursos/evidencias-web.png){fig-alt="Histórico de Web II en la interfaz Gradio con los cambios simulados"}
+
+::: {.sources}
+Detalle del histórico en la app del curso.
+:::
+:::
+:::
+
+
+## De la grabación al contexto
+
+::: {.gradio-split}
+::: {}
+1. Selecciona **Audio propio** y activa el micrófono.
+2. Graba y escucha una escena sintética breve.
+3. Pulsa **Transcribir con faster-whisper**.
+4. Elige los segmentos para Qwen o prepara el inglés para Kev.
+:::
+::: {.gradio-image}
+![](recursos/llamada-grabada.png){fig-alt="Grabación sintética reproducible y segmentos transcritos con marcas de tiempo"}
+
+::: {.sources}
+Captura de la app con el audio sintético del curso.
+:::
+:::
+:::
+
+
+## Del borrador a la revisión humana
+
+::: {.gradio-split}
+::: {}
+**Qwen redacta.** Comprueba el segmento `[4]` y repite la pregunta sin ese fragmento.
+
+**Kev puntúa.** Para audio propio, prepara y revisa el inglés antes de evaluar la señal de petición de contraseña.
+
+**Tú cotejas.** Compara el texto enviado a Kev con la evidencia original antes de aceptar la propuesta.
+:::
+::: {.gradio-image}
+![](recursos/consulta-cotejo.png){fig-alt="Borrador de Qwen con referencia al correo y propuesta de pedir más evidencia tras la puntuación de Kev"}
+
+::: {.sources}
+Detalle de las salidas para CALL-001.
+:::
+:::
+:::
+
+
+## Reto A o B
+
+::: {.flow .two}
+::: {}
+**A · Registra una revisión**
+
+Trabaja sobre CALL-001. Selecciona un fragmento del texto enviado a Kev, indica si aceptas la propuesta o pides más evidencia y descarga el registro en JSON.
+
+El README incluye un desplegable con pistas y esqueleto.
+:::
+::: {}
+**B · Incorpora tu proyecto**
+
+Conecta una fuente propia. Define una pregunta y opciones comprobables, añade una regla y compara un caso claro con otro ambiguo.
+
+En clase, consigue que la interfaz muestre la pregunta, las puntuaciones y un fragmento cotejado.
+:::
+:::
+
+
+## Cierre del expediente
+
+::: {.flow}
+::: {}
+**Comparte una salida**
+
+Muestra una respuesta o señal y el fragmento que usaste para cotejarla.
+:::
+::: {}
+**Guarda el avance en Git**
+
+Revisa el diff, añade el código y los recursos compartibles y sube el commit a tu repositorio.
+:::
+::: {}
+**Siguiente evidencia**
+
+En la próxima sesión incorporaremos correos y adjuntos sintéticos al expediente.
+:::
+:::
+
+
+## Referencias
+
+::: {.sources}
+- Gradio. [Blocks](https://gradio.app/docs/gradio/blocks), [estado de sesión](https://gradio.app/guides/state-in-blocks), [colas](https://gradio.app/guides/queuing) y [Audio](https://gradio.app/docs/gradio/audio).
+- Banco de España. [Vishing: llamada telefónica no deseada](https://clientebancario.bde.es/pcb/es/blog/vishing.html).
+- SYSTRAN. [faster-whisper](https://github.com/SYSTRAN/faster-whisper).
+- OHF Voice. [API de Piper](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md) y [ficha de la voz davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD).
+- Qwen. [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct).
+- Jared Palmer. [Kev-0.8B](https://huggingface.co/jaredpalmer/kev-0.8b).
+- Capturas propias de la aplicación con fuentes públicas y casos sintéticos del curso.
+:::

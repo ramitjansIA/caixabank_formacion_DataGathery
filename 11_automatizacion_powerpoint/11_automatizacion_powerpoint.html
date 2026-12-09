@@ -1092,19 +1092,6 @@ margin-right: 0; }
     <p class="cover-datos">Datos de aula completamente ficticios.</p>
   </div>
 </div>
-<aside class="notes">
-<p>El material docente se abre en Quarto HTML. El caso práctico genera un PPTX editable.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="cuándo-automatizar-una-presentación" class="slide level2">
 <h2>Cuándo automatizar una presentación</h2>
@@ -1112,19 +1099,6 @@ display:block!important;
 <div class="box">
 <p><strong>Caso.</strong> El Observatorio necesita un resumen editable y una cola de páginas por revisar.</p>
 </div>
-<aside class="notes">
-<p>Distinguir el esfuerzo inicial de diseñar una estructura y el coste marginal de producir otra entrega. Un cambio de datos debe poder trazarse a su fuente.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="del-índice-a-la-diapositiva" class="slide level2">
 <h2>Del índice a la diapositiva</h2>
@@ -1159,19 +1133,6 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>El cálculo procede del bloque 10. Generar un gráfico con números copiados manualmente rompería la trazabilidad.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="el-modelo-de-objetos-de-python-pptx" class="slide level2">
 <h2>1 · El modelo de objetos de python-pptx</h2>
@@ -1179,19 +1140,6 @@ display:block!important;
 <div class="box">
 <p><strong>Unidad de trabajo.</strong> Modifica el objeto que corresponde al contenido.</p>
 </div>
-<aside class="notes">
-<p>Una tabla y un gráfico tienen interfaces propias. add_chart y add_table devuelven un contenedor gráfico. Acceder a .chart o .table para editar el objeto interno.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="crear-y-dimensionar-la-presentación" class="slide level2">
 <h2>Crear y dimensionar la presentación</h2>
@@ -1203,19 +1151,6 @@ display:block!important;
 <span id="cb1-5"><a href></a>prs.slide_width <span class="op">=</span> Inches(<span class="fl">13.333</span>)</span>
 <span id="cb1-6"><a href></a>prs.slide_height <span class="op">=</span> Inches(<span class="fl">7.5</span>)</span>
 <span id="cb1-7"><a href></a>slide <span class="op">=</span> prs.slides.add_slide(prs.slide_layouts[<span class="dv">6</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>El índice 6 corresponde al diseño en blanco de la plantilla predeterminada usada aquí. Con otra plantilla, inspeccionar sus diseños.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="patrón-diseño-y-marcador-de-posición" class="slide level2">
 <h2>Patrón, diseño y marcador de posición</h2>
@@ -1223,19 +1158,6 @@ display:block!important;
 <div class="box">
 <p><strong>Decisión.</strong> Usa marcadores cuando la plantilla ya define dónde va cada dato.</p>
 </div>
-<aside class="notes">
-<p>Mostrar la diferencia entre añadir una caja en coordenadas y completar un marcador. Los identificadores de marcadores deben leerse de la plantilla.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="inspeccionar-diseños-y-marcadores" class="slide level2">
 <h2>Inspeccionar diseños y marcadores</h2>
@@ -1245,19 +1167,6 @@ display:block!important;
 <span id="cb2-3"><a href></a></span>
 <span id="cb2-4"><a href></a><span class="cf">for</span> marcador <span class="kw">in</span> slide.placeholders:</span>
 <span id="cb2-5"><a href></a>    <span class="bu">print</span>(marcador.placeholder_format.idx, marcador.name)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>En el diseño en blanco, el bucle de marcadores puede quedar vacío. Para una plantilla de equipo conviene verificar su versión y los identificadores esperados.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="posición-tamaño-y-lectura-visual" class="slide level2">
 <h2>2 · Posición, tamaño y lectura visual</h2>
@@ -1265,19 +1174,6 @@ display:block!important;
 <div class="box">
 <p><strong>Comprobación.</strong> Un objeto dentro del lienzo aún puede contener texto desbordado.</p>
 </div>
-<aside class="notes">
-<p>Inches y Pt convierten medidas a las unidades internas. Verificar geometría con código y legibilidad mediante renderizado. Usar márgenes consistentes.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="texto-párrafos-y-tramos" class="slide level2">
 <h2>Texto, párrafos y tramos</h2>
@@ -1290,19 +1186,6 @@ display:block!important;
 <span id="cb3-6"><a href></a>tramo <span class="op">=</span> caja.text_frame.paragraphs[<span class="dv">0</span>].runs[<span class="dv">0</span>]</span>
 <span id="cb3-7"><a href></a>tramo.font.bold <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb3-8"><a href></a>tramo.font.size <span class="op">=</span> Pt(<span class="dv">30</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>Asignar text puede reconstruir los párrafos y sus tramos. Al modificar una plantilla, inspeccionar la estructura antes de sustituir el contenido.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="diseñar-para-datos-de-longitud-variable" class="slide level2">
 <h2>Diseñar para datos de longitud variable</h2>
@@ -1310,19 +1193,6 @@ display:block!important;
 <div class="box">
 <p><strong>Regla de aula.</strong> Divide listas largas en varias diapositivas y mantén el encabezado visible.</p>
 </div>
-<aside class="notes">
-<p>Mostrar por qué reducir indiscriminadamente la letra perjudica la lectura. La cola del caso usa ocho filas por página como decisión de diseño.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="tabla-editable" class="slide level2">
 <h2>3 · Tabla editable</h2>
@@ -1334,19 +1204,6 @@ display:block!important;
 <span id="cb4-5"><a href></a>tabla.cell(<span class="dv">0</span>, <span class="dv">1</span>).text <span class="op">=</span> <span class="st">&quot;Página&quot;</span></span>
 <span id="cb4-6"><a href></a>tabla.cell(<span class="dv">1</span>, <span class="dv">0</span>).text <span class="op">=</span> <span class="st">&quot;03_mixto.pdf&quot;</span></span>
 <span id="cb4-7"><a href></a>tabla.cell(<span class="dv">1</span>, <span class="dv">1</span>).text <span class="op">=</span> <span class="st">&quot;2&quot;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>La API usa índices desde cero. El número de página del documento sigue siendo un valor de negocio y empieza en uno.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="elegir-entre-texto-tabla-gráfico-e-imagen" class="slide level2">
 <h2>Elegir entre texto, tabla, gráfico e imagen</h2>
@@ -1376,19 +1233,6 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>En el caso del Observatorio, el gráfico compara estados y la tabla identifica páginas específicas. Cada objeto tiene una función.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="gráfico-con-datos-incrustados" class="slide level2">
 <h2>4 · Gráfico con datos incrustados</h2>
@@ -1401,19 +1245,6 @@ display:block!important;
 <span id="cb5-6"><a href></a>datos.add_series(<span class="st">&quot;Páginas&quot;</span>, [<span class="dv">2</span>, <span class="dv">2</span>])</span>
 <span id="cb5-7"><a href></a>slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED,</span>
 <span id="cb5-8"><a href></a>    Inches(<span class="dv">1</span>), Inches(<span class="dv">2</span>), Inches(<span class="dv">9</span>), Inches(<span class="dv">4</span>), datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>El PPTX incorpora datos para el gráfico. Los valores del caso salen del mismo resumen que se utiliza en el HTML. Revisar que el orden de categorías coincide con los datos.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="incluir-una-imagen-conservando-su-proporción" class="slide level2">
 <h2>Incluir una imagen conservando su proporción</h2>
@@ -1421,19 +1252,6 @@ display:block!important;
 <div class="box">
 <p><strong>Ejemplo.</strong> <code>slide.shapes.add_picture(ruta, x, y, width=Inches(7))</code></p>
 </div>
-<aside class="notes">
-<p>Una imagen evidencia una página concreta. Documentar su procedencia. El render de la diapositiva confirma que el contenido permanece legible.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="controles-antes-de-distribuir" class="slide level2">
 <h2>5 · Controles antes de distribuir</h2>
@@ -1441,19 +1259,6 @@ display:block!important;
 <div class="box">
 <p><strong>Dos revisiones.</strong> El archivo se valida por estructura y la presentación se revisa en pantalla.</p>
 </div>
-<aside class="notes">
-<p>Una apertura correcta con Python confirma la estructura. La visualización puede variar según fuentes y aplicación. Revisar los casos con textos más largos.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="guardar-y-reabrir-un-pptx" class="slide level2">
 <h2>Guardar y reabrir un PPTX</h2>
@@ -1465,19 +1270,6 @@ display:block!important;
 <span id="cb6-5"><a href></a>    prs.save(archivo)</span>
 <span id="cb6-6"><a href></a>verificada <span class="op">=</span> Presentation(ruta)</span>
 <span id="cb6-7"><a href></a><span class="bu">print</span>(<span class="bu">len</span>(verificada.slides))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>El modo exclusivo protege una entrega anterior. La ruta de ejemplo debe estar disponible. Revisar por separado títulos, datos y geometría.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="aplicación-final-presentación-del-observatorio" class="slide level2">
 <h2>Aplicación final · Presentación del Observatorio</h2>
@@ -1512,37 +1304,11 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>Mantener archivos, páginas y referencias como unidades distintas. La cobertura del 50 % describe las páginas inspeccionadas.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="práctica-complementaria" class="slide level2">
 <h2>Práctica complementaria</h2>
 <p>El material contiene ejemplos interpretados y diez ejercicios. El generador produce una presentación editable desde el índice del bloque 09.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href></a><span class="ex">python</span> presentacion.py ejemplos/indice_pdf.json nuevo.pptx <span class="at">--periodo</span> Aula</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<aside class="notes">
-<p>Comparar el PPTX con el resultado de referencia. Revisar la tabla y editar una categoría del gráfico para verificar su naturaleza editable.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 </section>
 <section id="referencias-de-consulta" class="slide level2">
 <h2>Referencias de consulta</h2>
@@ -1551,19 +1317,6 @@ display:block!important;
 <li><a href="https://python-pptx.readthedocs.io/en/latest/user/text.html">python-pptx · Texto</a></li>
 <li><a href="https://python-pptx.readthedocs.io/en/latest/user/charts.html">python-pptx · Gráficos</a></li>
 </ul>
-<aside class="notes">
-<p>El siguiente bloque incorporará datos desde APIs REST.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
 
 </section>
     </div>

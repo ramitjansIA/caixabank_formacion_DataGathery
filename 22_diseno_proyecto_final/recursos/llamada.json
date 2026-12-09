@@ -1,0 +1,27 @@
+{
+  "idioma": "en",
+  "origen": "Transcripción sintética CALL-002 · sesiones 17 y 20",
+  "segmentos": [
+    {
+      "id": 1,
+      "inicio_s": 0,
+      "fin_s": 5,
+      "texto": "I am reporting a suspicious call I received yesterday."
+    },
+    {
+      "id": 2,
+      "inicio_s": 5,
+      "fin_s": 11,
+      "texto": "During the suspicious call, the caller explicitly asked me for my mobile banking password."
+    },
+    {
+      "id": 3,
+      "inicio_s": 11,
+      "fin_s": 16,
+      "texto": "I ended the call without giving them the password."
+    }
+  ],
+  "evidencia": [
+    2
+  ]
+}

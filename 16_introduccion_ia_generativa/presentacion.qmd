@@ -1,0 +1,317 @@
+---
+title: "Introducción a la IA Generativa"
+subtitle: "Modelos de lenguaje y evidencia de auditoría"
+output-file: "16_introduccion_ia_generativa_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    html-math-method: mathml
+    center: true
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## La transcripción de CALL-001
+
+::: {.sequence}
+::: {}
+**Audio**  
+Llamada sintética
+:::
+::: {}
+**Transcripción**  
+Fragmentos con ID y tiempo
+:::
+::: {}
+**Borrador de auditoría**  
+Afirmaciones provisionales con citas
+:::
+:::
+
+::: {.case-excerpts}
+**Segmento 3 · 11–14 s**  
+«¿De acuerdo? Confirmó la operación.»
+
+**Segmento 4 · 14–19 s**  
+«No, no confirmé la operación. Después envíé un correo con la hora de la llamada.»
+:::
+
+¿Qué dice la persona que envió después? ¿En qué segmento lo podemos comprobar?
+
+
+## Del texto a los IDs
+
+::: {.token-source}
+«No confirmé la operación.»
+:::
+
+::: {.token-strip aria-label="Siete tokens de Qwen y sus identificadores"}
+| No | ␣confirm | é | ␣la | ␣oper | ación | . |
+|---|---|---|---|---|---|---|
+| 2753 | 7683 | 963 | 1187 | 1997 | 5721 | 13 |
+:::
+
+**␣** representa un espacio. El tokenizador de Qwen divide «confirmé» y «operación» en dos piezas cada una.
+
+::: {.focus}
+Cada pieza tiene un **ID** en el vocabulario. Con ese número buscamos su vector en la tabla de embeddings.
+:::
+
+
+## Del ID al embedding
+
+::: {.sequence}
+::: {}
+**ID del token**  
+7683 identifica «␣confirm».
+:::
+::: {}
+**Buscar una fila**  
+$e_i=E[t_i]$, donde $t_i$ es el ID en la posición $i$.
+:::
+::: {}
+**Vector de entrada**  
+Una lista de 1.536 números aprendidos en Qwen 1,5B.
+:::
+:::
+
+::: {.paper-layout .embedding-example}
+::: {.paper-figure}
+![](recursos/embeddings-qwen-call-001.png){fig-alt="Mapa de color generado en el notebook. Muestra los siete tokens, sus IDs y las primeras ocho coordenadas de sus embeddings."}
+
+Salida real del notebook con Qwen2.5-1.5B-Instruct.
+:::
+::: {}
+**Una fila por token.** Localiza «␣confirm» por su ID 7683.
+
+**Ocho de 1.536 coordenadas.** Azul para los valores positivos y naranja para los negativos. La intensidad muestra la magnitud.
+:::
+:::
+
+
+## Del embedding a una representación contextual
+
+::: {.paper-figure .model-map}
+![](recursos/huggingface-transformer-y-capa-de-salida.svg){fig-alt="Los IDs de entrada pasan a embeddings. Las capas del Transformer producen estados ocultos y la capa de salida los convierte en la salida del modelo."}
+
+Adaptado al español de [Hugging Face, *Behind the pipeline*](https://huggingface.co/learn/llm-course/chapter2/2) · [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+:::
+
+::: {.architecture-pair}
+::: {}
+**Autoatención**  
+Combina información entre posiciones. En Qwen, cada posición puede consultar su propio token y los anteriores.
+:::
+::: {}
+**Red feed-forward**  
+Transforma el vector de cada posición por separado. Estas dos operaciones se repiten en varios bloques.
+:::
+:::
+
+En «Sí confirmé» y «No confirmé», la pieza «␣confirm» parte del mismo embedding. Tras la atención, su vector puede incorporar información distinta del prefijo.
+
+
+## Cómo combina información la autoatención
+
+::: {.paper-layout .attention-layout .attention-overview}
+::: {.paper-figure}
+![A la izquierda, cálculo de la atención escalada. A la derecha, varias cabezas calculan la atención en paralelo.](recursos/atencion-figura-2.png)
+
+[Vaswani et al. (2017), *Attention Is All You Need*, figura 2](https://arxiv.org/abs/1706.03762).
+:::
+
+::: {}
+$$
+\operatorname{Attn}(Q,K,V)=\operatorname{softmax}
+\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V
+$$
+
+1. **Consulta y claves.** La consulta de una posición se compara con las claves para calcular puntuaciones.
+2. **Máscara y softmax.** Asignamos pesos solo a las posiciones permitidas.
+3. **Valores.** Sumamos los vectores de valor ponderados por esos pesos.
+
+[IBM Think · Diagrama de las proyecciones Q, K y V](https://www.ibm.com/think/topics/attention-mechanism).
+:::
+:::
+
+::: {.attention-example}
+**Una cabeza, dos posiciones.** En el prefijo «No␣confirm», la posición de «␣confirm» puede consultar «No» y su propio token. Si los pesos fueran 0,8 y 0,2, la salida de esa cabeza sería $0{,}8v_{\text{No}}+0{,}2v_{\text{confirm}}$.
+:::
+
+
+## El Transformer original
+
+::: {.paper-layout .transformer-layout}
+::: {.paper-figure}
+![Encoder a la izquierda y decoder a la derecha en la arquitectura original.](recursos/transformer-figura-1.png)
+
+[Vaswani et al. (2017), figura 1](https://arxiv.org/abs/1706.03762).
+:::
+
+::: {}
+**Encoder.** Lee la secuencia de entrada y produce un vector contextualizado por posición.
+
+**Decoder.** Usa autoatención causal sobre el prefijo de salida. La atención cruzada consulta los vectores del encoder.
+
+**Salida.** La capa lineal da una puntuación por cada ID del vocabulario de salida. Softmax las convierte en probabilidades.
+:::
+:::
+
+
+## BERT y GPT
+
+::: {.paper-figure .bert-figure}
+![BERT conecta posiciones con ambos lados. OpenAI GPT conecta cada posición con las anteriores y la propia.](recursos/bert-gpt-figura-3.png)
+
+[Devlin et al. (2019), figura 3, recorte de los paneles BERT y GPT](https://aclanthology.org/N19-1423/).
+:::
+
+::: {.architecture-pair}
+::: {}
+**BERT · Encoder bidireccional**
+
+«No confirmé **[MASK]** operación.»
+
+Aprende a reconstruir tokens ocultos usando el contexto de ambos lados.
+:::
+
+::: {}
+**GPT · Decoder causal**
+
+«No confirmé **…**»
+
+Aprende a predecir el siguiente token a partir del prefijo disponible.
+:::
+:::
+
+
+## La arquitectura encoder–decoder de Whisper
+
+::: {.paper-layout .whisper-layout}
+::: {.paper-figure}
+![El encoder procesa el espectrograma log-Mel y el decoder predice tokens.](recursos/whisper-figura-1.png)
+
+[Radford et al. (2023), figura 1](https://proceedings.mlr.press/v202/radford23a.html).
+:::
+
+::: {}
+**Encoder**  
+Convierte la representación log-Mel en vectores contextualizados.
+
+**Decoder**  
+Predice tokens del texto a partir del prefijo y de la representación del audio.
+:::
+:::
+
+
+## Del vector contextual al siguiente token
+
+Partimos del prefijo «No confirmé la oper». La última posición contiene «␣oper» y tiene un vector contextualizado.
+
+::: {.sequence}
+::: {}
+**Capa de salida**  
+Convierte el último vector en puntuaciones para los IDs del vocabulario.
+:::
+::: {}
+**Softmax**  
+Normaliza las puntuaciones, o *logits*, para estimar $P(t_{n+1}\mid t_1,\dots,t_n)$.
+:::
+::: {}
+**Elegir y repetir**  
+Se añade el token elegido al prefijo y se predice el siguiente.
+:::
+:::
+
+::: {.prediction}
+| Siguiente token posible | Probabilidad |
+|:---|---:|
+| **ación** | **93,48 %** |
+| adora | 1,61 % |
+| ativ | 1,34 % |
+:::
+
+::: {.source-note}
+Predicción real de Qwen2.5-1.5B-Instruct con ese prefijo como texto plano. Se muestran las tres opciones más probables.
+:::
+
+
+## Pretraining, fine-tuning e inferencia
+
+::: {.training-comparison}
+| Operación | Punto de partida | Qué cambia y para qué |
+|:---|:---|:---|
+| **Pretraining from scratch** | Pesos recién inicializados. | El modelo aprende a predecir el siguiente token en un corpus amplio. Así se obtiene un modelo base. |
+| **Full fine-tuning** | Pesos de un modelo ya entrenado. | Todos los pesos son entrenables. Por ejemplo, se usan pares de transcripción y borrador revisado para adaptar el modelo a redactar con citas. |
+| **Fine-tuning con LoRA** | El mismo modelo ya entrenado. | Los pesos base se congelan. Se entrenan adaptadores para la misma tarea. |
+| **Inferencia** | Qwen Instruct, listo para usar. | Los pesos siguen fijos. El modelo genera un borrador a partir del prompt y la transcripción. |
+:::
+
+::: {.focus}
+En el notebook hacemos **inferencia**. Añadir ejemplos al prompt cambia la entrada y deja los pesos intactos.
+:::
+
+
+## Parte común en el notebook
+
+::: {.sequence}
+::: {}
+**Leer CALL-001**  
+Recuperar los segmentos y sus IDs.
+:::
+::: {}
+**Ejecutar el modelo**  
+Preguntar a Qwen qué dice la persona que envió.
+:::
+::: {}
+**Cotejar con el segmento**  
+Revisar el texto original y registrar el resultado del cotejo.
+:::
+:::
+
+Usaremos **Qwen2.5-1.5B-Instruct** desde Hugging Face. El notebook incluye una opción más pequeña para CPU.
+
+
+## Retos y continuidad del expediente
+
+::: {.architecture-pair}
+::: {}
+**Reto A · CALL-001**
+
+Amplía el prompt. Atribuye la declaración sobre la operación y comprueba qué información falta sobre la llamada original.
+:::
+
+::: {}
+**Reto B · Tu proyecto**
+
+Adapta la consulta a una fuente propia. Incluye una pregunta que la fuente no permita responder y comprueba qué hace el modelo.
+:::
+:::
+
+Guarda un checkpoint de Git con los cambios compartibles de tu proyecto.
+
+::: {.focus}
+En **Modelos de decisión de IA Generativa** retomaremos el expediente para justificar qué señales de la llamada merecen revisión.
+:::
+
+
+## Referencias
+
+::: {.sources}
+- Vaswani et al. (2017). [*Attention Is All You Need*, figuras 1 y 2 y sección 3](https://arxiv.org/abs/1706.03762).
+- Radford et al. (2018). [*Improving Language Understanding by Generative Pre-Training*](https://openai.com/index/language-unsupervised/).
+- Devlin et al. (2019). [*BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*, figura 3](https://aclanthology.org/N19-1423/).
+- Radford et al. (2023). [*Robust Speech Recognition via Large-Scale Weak Supervision*, figura 1](https://proceedings.mlr.press/v202/radford23a.html).
+- Qwen. [*Qwen2.5-1.5B-Instruct*](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) y [configuración del modelo](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json).
+- Su et al. (2021). [*RoFormer: Enhanced Transformer with Rotary Position Embedding*](https://arxiv.org/abs/2104.09864).
+- Hugging Face. [*Behind the pipeline*](https://huggingface.co/learn/llm-course/chapter2/2), [*Chat templates*](https://huggingface.co/docs/transformers/chat_templating) y [arquitectura de Qwen2](https://huggingface.co/docs/transformers/model_doc/qwen2).
+- Hu et al. (2022). [*LoRA: Low-Rank Adaptation of Large Language Models*](https://arxiv.org/abs/2106.09685).
+- Gururangan et al. (2020). [*Don’t Stop Pretraining*](https://arxiv.org/abs/2004.10964).
+- IBM Think. [*What is an attention mechanism?*](https://www.ibm.com/think/topics/attention-mechanism) y [*What is LLM inference?*](https://www.ibm.com/think/topics/llm-inference).
+:::

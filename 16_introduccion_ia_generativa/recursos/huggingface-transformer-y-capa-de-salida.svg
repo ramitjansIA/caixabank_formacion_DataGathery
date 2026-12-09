@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 0 1540 225" width="1540" height="225" role="img" aria-labelledby="title desc">
+  <title id="title">Del ID a la salida del modelo</title>
+  <desc id="desc">Adaptación en español del esquema Transformer and Head del curso de Hugging Face, Apache 2.0.</desc>
+  <g transform="scale(1 .30)" fill="none">
+    <rect width="1839" height="748" fill="white" />
+    <rect x="174" y="91" width="140" height="550" rx="29" fill="#F5F1FF" />
+    <rect x="174" y="91" width="140" height="550" rx="29" stroke="#D7DDFF" stroke-width="2" />
+    <rect x="1059" y="91" width="140" height="550" rx="29" fill="#F5F1FF" />
+    <rect x="1059" y="91" width="140" height="550" rx="29" stroke="#D7DDFF" stroke-width="2" />
+    <rect x="1525" y="91" width="140" height="550" rx="29" fill="#F5F1FF" />
+    <rect x="1525" y="91" width="140" height="550" rx="29" stroke="#D7DDFF" stroke-width="2" />
+    <rect x="1272" y="91" width="180" height="550" rx="29" fill="#FFF5DD" />
+    <rect x="1272" y="91" width="180" height="550" rx="29" stroke="#FFE1B4" stroke-width="2" />
+    <rect x="388" y="91" width="598" height="550" rx="39" fill="#FFFBEF" stroke="#FFE7C4" stroke-width="2" />
+    <rect x="415" y="113" width="201" height="506" rx="29" fill="#FFF5DD" />
+    <rect x="415" y="113" width="201" height="506" rx="29" stroke="#FFE1B4" stroke-width="2" />
+    <rect x="644" y="113" width="322" height="506" rx="29" fill="#FFF5DD" />
+    <rect x="644" y="113" width="322" height="506" rx="29" stroke="#FFE1B4" stroke-width="2" />
+    <path d="M385.707 366.707C386.098 366.317 386.098 365.683 385.707 365.293L379.343 358.929C378.953 358.538 378.319 358.538 377.929 358.929C377.538 359.319 377.538 359.953 377.929 360.343L383.586 366L377.929 371.657C377.538 372.047 377.538 372.681 377.929 373.071C378.319 373.462 378.953 373.462 379.343 373.071L385.707 366.707ZM315 367H385V365H315V367Z" fill="#B4B4B4" />
+    <path d="M1057.71 366.707C1058.1 366.317 1058.1 365.683 1057.71 365.293L1051.34 358.929C1050.95 358.538 1050.32 358.538 1049.93 358.929C1049.54 359.319 1049.54 359.953 1049.93 360.343L1055.59 366L1049.93 371.657C1049.54 372.047 1049.54 372.681 1049.93 373.071C1050.32 373.462 1050.95 373.462 1051.34 373.071L1057.71 366.707ZM987 367H1057V365H987V367Z" fill="#B4B4B4" />
+    <path d="M1270.71 366.707C1271.1 366.317 1271.1 365.683 1270.71 365.293L1264.34 358.929C1263.95 358.538 1263.32 358.538 1262.93 358.929C1262.54 359.319 1262.54 359.953 1262.93 360.343L1268.59 366L1262.93 371.657C1262.54 372.047 1262.54 372.681 1262.93 373.071C1263.32 373.462 1263.95 373.462 1264.34 373.071L1270.71 366.707ZM1200 367H1270V365H1200V367Z" fill="#B4B4B4" />
+    <path d="M1523.71 366.707C1524.1 366.317 1524.1 365.683 1523.71 365.293L1517.34 358.929C1516.95 358.538 1516.32 358.538 1515.93 358.929C1515.54 359.319 1515.54 359.953 1515.93 360.343L1521.59 366L1515.93 371.657C1515.54 372.047 1515.54 372.681 1515.93 373.071C1516.32 373.462 1516.95 373.462 1517.34 373.071L1523.71 366.707ZM1453 367H1523V365H1453V367Z" fill="#B4B4B4" />
+    <path d="M387 658V666C387 673.732 393.268 680 401 680H1439C1446.73 680 1453 673.732 1453 666V658" stroke="#647987" vector-effect="non-scaling-stroke" />
+    <line x1="920.5" y1="682" x2="920.5" y2="702" stroke="#647987" vector-effect="non-scaling-stroke" />
+    <line x1="687.5" y1="46" x2="687.5" y2="66" stroke="#647987" vector-effect="non-scaling-stroke" />
+    <path d="M387 90V80C387 72.268 393.268 66 401 66H973C980.732 66 987 72.268 987 80V90" stroke="#647987" vector-effect="non-scaling-stroke" />
+  </g>
+  <g fill="#003b5c" font-family="Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="244" y="103">
+      <tspan x="244" dy="0">IDs de</tspan>
+      <tspan x="244" dy="28">entrada</tspan>
+    </text>
+    <text x="515" y="118">
+      <tspan x="515" dy="0">Embeddings</tspan>
+    </text>
+    <text x="805" y="118">
+      <tspan x="805" dy="0">Capas</tspan>
+    </text>
+    <text x="1129" y="103">
+      <tspan x="1129" dy="0">Estados</tspan>
+      <tspan x="1129" dy="28">ocultos</tspan>
+    </text>
+    <text x="1362" y="103">
+      <tspan x="1362" dy="0">Capa de</tspan>
+      <tspan x="1362" dy="28">salida</tspan>
+    </text>
+    <text x="1595" y="118">
+      <tspan x="1595" dy="0">Salida</tspan>
+    </text>
+    <text x="687" y="15" font-size="18">Red Transformer</text>
+    <text x="920" y="223" font-size="18">Modelo completo</text>
+  </g>
+</svg>

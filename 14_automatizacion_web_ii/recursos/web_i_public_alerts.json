@@ -1,0 +1,80 @@
+{
+  "case_id": "AUD-2026-017",
+  "session": 1,
+  "artifact_type": "public_alerts",
+  "source": {
+    "source_id": "bde-fraude-seleccion-2026-10-28",
+    "url": "https://clientebancario.bde.es/pcb/es/blog/",
+    "snapshot_path": "incluido en la celda indice-docente de este notebook",
+    "collected_at": "2026-10-28T00:00:00+00:00",
+    "sha256": "98ea812922882d6ab3db82647100784890309deebff3ef2555f52dde443d40f4",
+    "terms_reviewed": true,
+    "representation": "curated_teaching_index",
+    "selection": "non_exhaustive"
+  },
+  "items": [
+    {
+      "published_date": "2020-03-05",
+      "title": "¿Qué es el phishing y cómo evitarlo? ¡No piques!",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/que-es-el-phishing-y-como-evitarlo.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2020-03-24",
+      "title": "Vishing: llamada telefónica no deseada",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2020-08-25",
+      "title": "Normas básicas para prevenir la ciberdelincuencia",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/prevenir-ciberdelincuencia.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2022-01-11",
+      "title": "Suplantación de SMS y del identificador de llamadas",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/suplantacion-de-sms-y-del-identificador-de-llamadas.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2022-10-25",
+      "title": "Consejos de la Policía para prevenir el smishing",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/consejos-de-la-policia-para-prevenir-el-smishing.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2022-11-15",
+      "title": "Consejos de la Policía para evitar el vishing",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/consejos-de-la-policia-para-evitar-el-vishing.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2024-05-30",
+      "title": "El fraude del «sí»: mucho ojo al contestar una llamada",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/el-fraude-del--si-.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2025-01-09",
+      "title": "¡Que no te pillen con la estafa de los likes!",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/cuidado-con-la-estafa-de-los-likes-que-no-te-la-cuelen.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    },
+    {
+      "published_date": "2025-04-01",
+      "title": "Estas son las nuevas medidas para combatir los fraudes por teléfono",
+      "url": "https://clientebancario.bde.es/pcb/es/blog/estas-son-las-nuevas-medidas-para-combatir-los-fraudes-por-telefono.html",
+      "source_id": "bde-fraude-seleccion-2026-10-28",
+      "collected_at": "2026-10-28T00:00:00Z"
+    }
+  ]
+}

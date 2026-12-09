@@ -1,0 +1,167 @@
+---
+title: "Automatización por voz"
+subtitle: "Transcripción y revisión de una llamada"
+output-file: "15_automatizacion_por_voz_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## Una llamada en el expediente
+
+<p class="claim">Una persona informa de una posible suplantación y menciona un importe. ¿En qué momento de la llamada da esa cifra?</p>
+
+El Observatorio de Web II aporta el contexto. La llamada sintética **CALL-001**, del expediente **AUD-2026-017**, contiene el pasaje que vamos a revisar.
+
+<p class="focus">Al terminar podrás localizar un pasaje por su marca temporal y justificar tu interpretación con el audio.</p>
+
+## Puesta en marcha en Mac y Windows
+
+| Sistema | Entorno Python 3.12 de 64 bits |
+|---|---|
+| macOS | <code>python3.12 -m venv .venv</code> |
+| Windows PowerShell | <code>py -3.12 -m venv .venv</code> |
+
+Sigue la guía de instalación de la sesión. En la primera celda podrás comprobar que suena `CALL-001.wav`. El notebook carga el modelo multilingüe `base` con CPU e `int8`.
+
+`int8` reduce la precisión numérica usada en la inferencia para ahorrar memoria. `language="es"` indica al modelo en qué idioma debe transcribir.
+
+
+## Síntesis y reconocimiento de voz
+
+<div class="contrast"><div><p class="claim">Síntesis de voz</p><p>Convierte texto en audio. En el caso CALL-001, Piper genera las dos voces a partir de un diálogo ficticio.</p></div><div><p class="claim">Reconocimiento de voz</p><p>Convierte audio en texto. En la práctica, faster-whisper transcribe CALL-001 y devuelve marcas temporales para localizar lo que se dijo.</p></div></div>
+
+## Cómo Whisper representa y transcribe el audio
+
+<ol class="voice-flow" aria-label="Proceso de reconocimiento de voz">
+<li><strong>Señal</strong><p>El WAV contiene muestras de amplitud tomadas a intervalos regulares.</p></li>
+<li><strong>Representación</strong><p>Whisper resume cómo cambia la energía por frecuencia a lo largo del tiempo mediante un espectrograma log-Mel.</p></li>
+<li><strong>Predicción</strong><p>El modelo predice unidades de texto llamadas tokens, además de marcas temporales.</p></li>
+</ol>
+
+<p class="focus">Un segmento agrupa texto entre un inicio y un fin aproximados. Sus límites pueden diferir de los turnos de conversación.</p>
+
+
+## El WAV y su representación log-Mel
+
+<figure class="audio-analysis">
+<img src="recursos/call-001_logmel.png" alt="Forma de onda y espectrograma log-Mel de CALL-001 alineados en segundos. La actividad acústica se interrumpe en las pausas entre turnos.">
+<figcaption>CALL-001. La forma de onda muestra amplitud. En el espectrograma, el color indica energía en cada banda Mel y las líneas marcan límites aproximados de la transcripción.</figcaption>
+</figure>
+
+
+
+## Arquitectura original de Whisper
+
+:::: {.columns}
+::: {.column width="66%"}
+
+![Figura 1 de Radford y colaboradores. El espectrograma entra en el codificador y el decodificador predice tokens a partir del audio codificado.](recursos/whisper-figura-1.png){width=100% height=570px}
+
+:::
+::: {.column width="34%"}
+
+**Entrada.** El espectrograma log-Mel que acabamos de ver alimenta el codificador.
+
+**Codificador.** Convierte el espectrograma en una representación que conserva información del sonido y su orden.
+
+**Decodificador.** Consulta esa representación y el texto previo para predecir el siguiente token. También genera marcas temporales.
+
+En la práctica, el idioma es español y la tarea es transcribir.
+
+:::
+::::
+
+<p class="source-note">Figura 1 de Radford et al., ICML 2023. Imagen original del repositorio de Whisper.</p>
+
+
+## Escucha de CALL-001
+
+<audio controls preload="metadata" aria-label="Reproducir la llamada sintética CALL-001" src="recursos/CALL-001.wav"></audio>
+
+| Pasaje aproximado | Guion de referencia |
+|---|---|
+| 0–5 s | **Atención:** Buenos días. Aquí atención al cliente. ¿En qué puedo ayudarle? |
+| 5–11 s | **Cliente:** Ayer recibí una llamada sospechosa. En el aviso del móvil aparecían quince euros con cincuenta. |
+| 11–14 s | **Atención:** De acuerdo. ¿Confirmó la operación? |
+| 14–19 s | **Cliente:** No. No confirmé la operación. Después envié un correo con la hora de la llamada. |
+
+<p class="focus">Al escuchar, fíjate en la entonación de la pregunta y en la respuesta que le sigue.</p>
+
+
+## Errores que cambian el sentido
+
+| Se oye en un ejemplo ilustrativo | El modelo podría escribir |
+|---|---|
+| «Quince euros» | «Cincuenta euros» |
+| «No confirmé la operación» | «Confirmé la operación» |
+
+El ruido, el solapamiento de voces y las pausas pueden afectar a la transcripción.
+
+<p class="focus">En CALL-001, el respaldo devuelve «¿De acuerdo? Confirmó la operación.» La puntuación convierte la pregunta del guion en una afirmación. ¿Qué interpretación permite sostener el audio?</p>
+
+## Qué indica un segmento
+
+| Campo | Qué puedes comprobar |
+|---|---|
+| Texto | Las palabras y la puntuación que predijo el modelo. |
+| Inicio y fin | El intervalo aproximado que puedes volver a escuchar. |
+| ID del segmento | La fila de esta transcripción a la que se refiere tu revisión. |
+
+<p class="focus">Los segmentos pueden cortar una frase o incluir más de un turno. Identificar quién habla requiere escucha o un paso aparte de diarización.</p>
+
+## ¿Pregunta o afirmación? Comprobación en el audio
+
+En la transcripción del modelo aparece «Confirmó la operación.» en el segmento 3. ¿Qué se oye en ese momento?
+
+<ol class="voice-flow" aria-label="Proceso de revisión de un segmento">
+<li><strong>Localizar</strong><p>La tabla sitúa el segmento 3 entre los segundos 11 y 14.</p></li>
+<li><strong>Escuchar</strong><p>Reproducimos ese tramo y el inicio de la respuesta. Ahí se oye la pregunta y, después, «No».</p></li>
+<li><strong>Registrar</strong><p>Anotamos «¿Confirmó la operación?» como corrección y conservamos el texto del modelo.</p></li>
+</ol>
+
+<div class="voice-timeline" role="img" aria-label="Línea de tiempo de CALL-001. El tramo de la pregunta va del segundo 11 al 14."><span>0–5 s</span><span>5–11 s</span><strong>11–14 s · Pregunta</strong><span>14–19 s</span></div>
+
+<p class="focus">El intervalo del segmento 3 permite repetir la escucha. El hash identifica el WAV que hemos revisado.</p>
+
+## Parte común en el notebook
+
+<ol class="voice-flow" aria-label="Recorrido de la práctica conjunta">
+<li><strong>Abrir la llamada</strong><p>Reproducimos <code>CALL-001.wav</code> y comprobamos su formato y su huella SHA-256.</p></li>
+<li><strong>Transcribir y escuchar</strong><p>Obtenemos una tabla de segmentos. Elegimos un ID y volvemos al tramo correspondiente del audio.</p></li>
+<li><strong>Guardar la transcripción</strong><p>Generamos un JSON con el identificador de la llamada, la referencia al WAV y el texto con sus tiempos.</p></li>
+</ol>
+
+<p class="focus">La transcripción común es la entrada de la próxima sesión. En el reto A revisarás otro pasaje de esta llamada. En el B aplicarás el mismo recorrido a tu proyecto.</p>
+
+<p class="notebook-path">Notebook del alumnado: <code>notebook_alumnado.ipynb</code></p>
+
+
+## Reto A o B
+
+<div class="contrast"><div><p class="eyebrow">A · LLAMADA COMÚN</p><p class="claim">Revisión de una cifra</p><p>Escucha el segmento y registra lo que puedes confirmar. El notebook incluye pistas desplegables y un esqueleto de código.</p></div><div><p class="eyebrow">B · TU PROYECTO</p><p class="claim">Una grabación de tu caso</p><p>Incorpora audio sintético o autorizado al proyecto. Transcribe un segmento y contrástalo con lo que oyes.</p></div></div>
+
+## Próxima sesión · Introducción a la IA Generativa
+
+Veremos qué son los tokens, qué información recibe un modelo en su contexto y cómo genera una respuesta.
+
+En una demostración breve, daremos al modelo unos segmentos de CALL-001 y le pediremos un resumen. Compararemos lo que escribe con el texto de entrada e identificaremos cualquier detalle que haya añadido sin respaldo.
+
+## Referencias
+
+- [Radford et al., *Robust Speech Recognition via Large-Scale Weak Supervision*, ICML 2023](https://proceedings.mlr.press/v202/radford23a.html).
+- [Figura 1 original y documentación de Whisper](https://github.com/openai/whisper#approach).
+- [faster-whisper y configuración de inferencia](https://github.com/SYSTRAN/faster-whisper).
+- [Piper](https://github.com/OHF-Voice/piper1-gpl), voces [davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) y [sharvard](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD).
+- [Corpus español de la Universidad de Edimburgo](https://datashare.ed.ac.uk/handle/10283/574), indicado en la ficha de sharvard.
+- CALL-001, guion y material docente propio. Figura log-Mel calculada a partir del WAV con faster-whisper y Matplotlib.
+

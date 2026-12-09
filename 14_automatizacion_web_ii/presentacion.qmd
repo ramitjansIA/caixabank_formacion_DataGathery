@@ -1,0 +1,81 @@
+---
+title: "Automatización Web II"
+subtitle: "Histórico de publicaciones y detección de cambios"
+output-file: "14_automatizacion_web_ii_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## El aviso que dejó de aparecer
+
+<div class="figure-layout"><div><p class="eyebrow">OBSERVATORIO · AUD-2026-017</p><p class="claim">Una publicación estaba en la primera captura y ha dejado de aparecer en la segunda.</p><p>El equipo necesita saber qué cambió y hasta dónde llega lo que puede afirmar.</p><p class="focus">Partimos del JSON de Automatización Web I. La segunda captura es una simulación docente del mismo índice.</p></div><div><img src="recursos/banco_de_espana.jpg" alt="Fachada del Banco de España"><p class="source-note">Luis García, Wikimedia Commons, CC BY-SA 2.0.</p></div></div>
+
+## Dos capturas comparables
+
+<div class="contrast"><div><p class="claim">Alcance</p><p>Fuente, páginas y filtros delimitan qué observamos. Una comparación válida comparte ese alcance.</p></div><div><p class="claim">Cobertura</p><p>Una regla de extracción puede fallar en parte del lote. Registramos el estado de la captura y dejamos en revisión las ausencias de un lote parcial.</p></div></div>
+
+## Identidad y contenido
+
+<div class="contrast"><div><p class="claim">Clave del registro</p><p>Usamos la URL absoluta en este índice. Un identificador publicado y estable sería preferible si estuviera disponible.</p><p>Si la URL cambia, necesitamos evidencia adicional para vincular ambas versiones.</p></div><div><p class="claim">Campos que comparamos</p><p>Comparamos título y fecha publicada. El momento de captura se guarda como metadato.</p><p>Normalizamos espacios para evitar diferencias puramente tipográficas.</p></div></div>
+
+## Cómo clasificamos una diferencia
+
+| Captura anterior | Captura posterior | Resultado |
+|---|---|---|
+| Sin el registro | Con el registro | Alta observada |
+| Con el registro | Con campos distintos | Cambio |
+| Con el registro | Con los mismos campos | Sin cambio |
+| Con el registro | Sin el registro | Ausencia por verificar |
+
+<p class="focus">Una ausencia describe la captura. Confirmar una retirada requiere otra evidencia.</p>
+
+## Una simulación con nueve registros por captura
+
+| Observación | Ejemplo | Recuento |
+|---|---|---:|
+| Alta | Aviso simulado sobre teléfono y correo | 1 |
+| Cambio | Mismo enlace de vishing, título distinto en la simulación | 1 |
+| Ausencia | Prevención de ciberdelincuencia | 1 |
+| Sin cambio | Resto de publicaciones coincidentes | 7 |
+
+<p class="focus">El total sigue siendo nueve. Comparar únicamente recuentos ocultaría los cambios.</p>
+
+## Huellas y trazabilidad
+
+<div class="contrast"><div><p class="claim">Huella del archivo</p><p>SHA-256 vincula el histórico a los bytes que procesamos. Su interpretación depende de la procedencia registrada.</p></div><div><p class="claim">Campos del evento</p><p>El histórico guarda las dos referencias de captura, la clave y los valores anterior y posterior. Así podemos revisar qué sustenta cada resultado.</p></div></div>
+
+## Repetición de una ejecución
+
+Una comparación repetida con las mismas entradas produce los mismos eventos. Guardamos el resultado bajo un identificador derivado de las entradas y su alcance.
+
+<p class="focus">Si falla la validación, conservamos el histórico válido anterior. El fichero de salida se publica después de completar la comparación.</p>
+
+## Práctica común en el notebook
+
+<div class="process"><div><strong>10 min · Teoría</strong><p>Alcance, cobertura e identidad.</p></div><div><strong>30 min · Práctica conjunta</strong><p>Validar las capturas, comparar los registros y abrir el histórico.</p></div><div><strong>15 min · Reto</strong><p>Empezar A o B y reservar los últimos 5 minutos para compartir conclusiones.</p></div></div>
+
+
+## Reto A o B
+
+<div class="contrast"><div><p class="eyebrow">A · CASO DE CLASE</p><p class="claim">Ampliar el Observatorio</p><p>En clase, documenta un cambio y propón una comprobación para una ausencia. El notebook incluye pistas desplegables y un esqueleto de código.</p></div><div><p class="eyebrow">B · TU PROYECTO</p><p class="claim">Incorporar seguimiento a tu fuente</p><p>En clase, define la fuente, el alcance y la clave de tu proyecto, bancario o de otro ámbito. Aplica la comparación cuando tengas las dos capturas.</p></div></div>
+
+## El siguiente paso del expediente
+
+El aviso simulado sobre teléfono y correo orienta la revisión de las llamadas. En la próxima sesión transcribiremos el audio y conservaremos marcas temporales para comprobar cada fragmento.
+
+
+## Fuentes de la práctica
+
+- Automatización Web I y sus metadatos del Portal del Cliente Bancario del Banco de España.
+- Captura posterior simulada para esta sesión. Sus cambios no describen el estado actual del portal.
+- [Fotografía del Banco de España, Luis García](https://commons.wikimedia.org/wiki/File:Lascar_Banco_de_Espa%C3%B1a_(Bank_of_Spain)_-_Central_Bank_of_Spain_(4607212122).jpg), CC BY-SA 2.0.

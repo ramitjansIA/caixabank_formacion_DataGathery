@@ -1,0 +1,45 @@
+{
+  "vishing": {
+    "url": "https://clientebancario.bde.es/pcb/es/blog/vishing.html",
+    "titulo": "Vishing: llamada telefónica no deseada",
+    "captura_utc": "2026-12-07T13:28:30.412519+00:00",
+    "sha256_html": "b88054f9099b30a0608914c1e517ebc70dc9d34a29228bdc4120cb391b7ecd9f",
+    "publicado": "24/03/2020",
+    "pasajes": [
+      {
+        "id": "vishing-respaldo-1",
+        "texto": "Resumen. El vishing consiste en suplantar a alguien de confianza por teléfono para obtener datos personales o bancarios."
+      },
+      {
+        "id": "vishing-respaldo-2",
+        "texto": "Cita. Llama al número oficial de la compañía para contrastar lo sucedido."
+      }
+    ]
+  },
+  "medidas": {
+    "url": "https://clientebancario.bde.es/pcb/es/blog/estas-son-las-nuevas-medidas-para-combatir-los-fraudes-por-telefono.html",
+    "titulo": "Estas son las nuevas medidas para combatir los fraudes por teléfono",
+    "captura_utc": "2026-12-07T13:28:30.500849+00:00",
+    "sha256_html": "1b7dd6c15837bb8e94995cb2d7e734225baa91bb50d2cab638db9322bf196083",
+    "publicado": "01/04/2025",
+    "pasajes": [
+      {
+        "id": "medidas-respaldo-1",
+        "texto": "Resumen. El artículo describe el bloqueo de llamadas con números no asignados y el de llamadas de origen internacional que muestran un identificador de línea de la numeración española fija o móvil, con una excepción para la itinerancia internacional."
+      }
+    ]
+  },
+  "prevencion": {
+    "url": "https://clientebancario.bde.es/pcb/es/blog/consejos-de-la-policia-para-evitar-el-vishing.html",
+    "titulo": "Consejos de la Policía para evitar el vishing",
+    "captura_utc": "2026-12-07T13:28:30.949709+00:00",
+    "sha256_html": "a68f81671e0c64d910414312c94d770c96bac11d9ac70c2433c5cc25517085b5",
+    "publicado": "15/11/2022",
+    "pasajes": [
+      {
+        "id": "prevencion-respaldo-1",
+        "texto": "Resumen. El artículo recomienda evitar comunicar datos bancarios por teléfono e incluye un vídeo de prevención."
+      }
+    ]
+  }
+}

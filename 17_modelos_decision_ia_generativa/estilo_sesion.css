@@ -1,0 +1,57 @@
+/* Complementos de la plantilla CaixaBank para la sesión de modelos de decisión. */
+.reveal .decision-flow,
+.reveal .decision-pair {
+  display: grid;
+  gap: 1.15em;
+  margin: .7em 0;
+}
+.reveal .decision-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reveal .decision-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reveal .decision-flow > div,
+.reveal .decision-pair > div {
+  padding: .55em .75em;
+  border-top: 5px solid #08797b;
+  background: #edf3f5;
+}
+.reveal .decision-flow p,
+.reveal .decision-pair p { margin: .18em 0; }
+.reveal .decision-flow > div { position: relative; }
+.reveal .decision-flow > div:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -.96em;
+  color: #08797b;
+  transform: translateY(-50%);
+}
+.reveal .decision-table table {
+  width: 100%;
+  margin: .6em 0;
+  font-size: .85em;
+}
+.reveal .decision-table th,
+.reveal .decision-table td { padding: .48em .62em; }
+.reveal .decision-table tbody tr:nth-child(odd) { background: #edf3f5; }
+.reveal .decision-formula { text-align: center; margin: .5em 0; }
+.reveal .decision-figure { text-align: center; }
+.reveal .decision-figure img { max-height: 390px; width: auto; margin: 0; }
+.reveal .decision-figure p:last-child { color: #3e5869; font-size: .62em; }
+.reveal .sources { font-size: .77em; line-height: 1.48; }
+.reveal .sources li { margin-bottom: .35em; }
+
+.reveal .lora-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 1.25em;
+}
+.reveal .lora-layout .decision-figure img { height: 350px; max-width: 100%; }
+
+.reveal .lora-layout .decision-table table { font-size: .95em; }
+
+.reveal .backend-comparison table { font-size: 1em; }
+.reveal .backend-comparison th:first-child { width: 49%; }
+.reveal .backend-comparison th,
+.reveal .backend-comparison td { font-size: 24px; }
+.reveal .backend-comparison td:nth-child(2),
+.reveal .backend-comparison td:nth-child(3) { font-variant-numeric: tabular-nums; }

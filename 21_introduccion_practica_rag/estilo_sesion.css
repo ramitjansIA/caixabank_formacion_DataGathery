@@ -1,0 +1,48 @@
+.reveal .rag-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: .85em;
+  margin: .65em 0;
+}
+.reveal .rag-grid.two { --columns: 2; }
+.reveal .rag-grid > div {
+  padding: .5em .7em;
+  background: var(--pale);
+  border-top: 5px solid #08797b;
+}
+.reveal .rag-grid p { margin: .26em 0; }
+.reveal .rag-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: .85em;
+}
+.reveal .rag-figure { text-align: center; margin: 0; }
+.reveal .rag-figure p { margin: 0; }
+.reveal .rag-figure img { width: 100%; max-height: 450px; object-fit: contain; margin: 0; }
+.reveal .rag-figure a { font-size: .73em; }
+.reveal .rag-table table { width: 100%; margin: .55em 0; font-size: .89em; }
+.reveal .rag-table :is(th, td) { padding: .55em .62em; }
+.reveal .rag-table thead th { background: var(--navy); color: #fff; }
+.reveal .rag-table tbody tr:nth-child(odd) { background: var(--pale); }
+.reveal .rag-table.pros col:first-child { width: 20% !important; }
+.reveal .rag-table.pros col:not(:first-child) { width: 40% !important; }
+
+.reveal .rag-split.workflow {
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: .85em;
+}
+.reveal .workflow-guide {
+  display: grid;
+  gap: .55em;
+  font-size: .86em;
+}
+.reveal .workflow-guide > div {
+  padding: .38em .6em;
+  background: var(--pale);
+  border-left: 4px solid #08797b;
+}
+.reveal .workflow-guide p { margin: 0 0 .2em; }
+.reveal .workflow-guide ol { margin: 0 0 0 1.25em; }
+.reveal .workflow-guide li { margin: .2em 0; }
+.reveal .workflow .rag-figure img { max-height: 635px; }

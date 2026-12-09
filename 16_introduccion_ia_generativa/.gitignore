@@ -1,0 +1,4 @@
+artifacts/
+.venv/
+.quarto/
+.ipynb_checkpoints/

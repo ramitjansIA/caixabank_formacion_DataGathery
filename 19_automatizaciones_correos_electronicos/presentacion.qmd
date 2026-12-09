@@ -1,0 +1,248 @@
+---
+title: "Automatizaciones de correos electrónicos"
+subtitle: "Del buzón a la evidencia trazable"
+output-file: "19_automatizaciones_correos_electronicos_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    center: true
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## El correo que menciona CALL-001
+
+> «Después envié un correo con la hora de la llamada».
+
+**CALL-001 · Segmento 4 · 14–19 s**
+
+::: {.flow}
+::: {}
+**Abrir el buzón**
+
+Localiza el correo de seguimiento entre los mensajes recibidos.
+:::
+::: {}
+**Vincular la evidencia**
+
+Comprueba qué mensaje y qué adjunto corresponden al expediente.
+:::
+::: {}
+**Pedir lo que falta**
+
+Prepara un borrador para el aviso cuyo vínculo sigue abierto.
+:::
+:::
+
+
+## Del buzón al expediente
+
+::: {.flow .four}
+::: {}
+**Entrada**
+
+Cada archivo `.eml` contiene un mensaje de la carpeta de práctica.
+:::
+::: {}
+**Lectura**
+
+Python interpreta cabeceras, cuerpo y adjuntos.
+:::
+::: {}
+**Regla**
+
+El programa registra el vínculo, la copia o el motivo de revisión.
+:::
+::: {}
+**Salida**
+
+Índice de evidencias y borrador de seguimiento en disco.
+:::
+:::
+
+::: {.focus}
+IMAP sirve para acceder a un buzón. SMTP transporta mensajes. Hoy leemos archivos locales y generamos un borrador que se puede inspeccionar.
+:::
+
+
+## Qué hay dentro de un correo
+
+::: {.correo-split}
+::: {}
+**Cabeceras.** Remitente, fecha, asunto e identificadores del mensaje.
+
+**MIME.** Describe el tipo y la codificación de cada parte. Un mensaje multipart puede contener texto y uno o varios adjuntos.
+
+**Adjunto.** El CSV contiene la hora declarada y su zona.
+:::
+::: {.correo-code}
+```text
+Date: Wed, 09 Dec 2026 12:06:00 +0100
+Message-ID: <seguimiento-call001@example.invalid>
+Content-Type: multipart/mixed; boundary="…"
+
+--…
+Content-Type: text/plain; charset="utf-8"
+
+--…
+Content-Type: text/csv; charset="utf-8"
+Content-Disposition: attachment;
+ filename="detalle_llamada.csv"
+```
+:::
+:::
+
+::: {.sources}
+Extracto abreviado del correo sintético. [Formato del mensaje, RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) · [MIME, RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html).
+:::
+
+
+## Qué aporta cada fuente
+
+::: {.correo-table}
+| Fuente | Dato que podemos citar | Qué queda por comprobar |
+|:---|:---|:---|
+| Transcripción CALL-001, segmento 4 | La persona afirma que envió un correo con la hora. | Localizar el mensaje correspondiente. |
+| Cabecera `Date` del correo | 9 dic., 12:06 CET, fecha declarada del mensaje. | El momento de recepción requeriría otra evidencia. |
+| CSV de seguimiento | 8 dic., 17:42 CET, hora que la persona anotó. | Cotejar con un registro de telefonía si se necesita corroborarla. |
+:::
+
+
+## La regla de vinculación
+
+::: {.correo-table}
+| Condición | Estado | Qué anota el índice |
+|:---|:---|:---|
+| Asunto o cuerpo con una referencia explícita y compatible | **Vinculado** | Expediente y, si figura, llamada. |
+| Bytes idénticos a un mensaje ya visto | **Duplicado** | Archivo de origen de la copia. |
+| Referencia ausente o incompatible, o mismo `Message-ID` con bytes distintos | **Pendiente de revisión** | Motivo que puede revisar el auditor. |
+:::
+
+::: {.focus}
+El código puede explicar por qué ha vinculado un mensaje. Tú compruebas si la evidencia sostiene ese vínculo.
+:::
+
+
+## Qué se conserva al repetir la ejecución
+
+::: {.flow}
+::: {}
+**Mensaje original**
+
+Se guarda por SHA-256 de los bytes del `.eml`.
+:::
+::: {}
+**Adjunto**
+
+Se guarda por SHA-256 de su contenido. El nombre original queda en el índice.
+:::
+::: {}
+**Índice**
+
+Conserva la relación entre mensaje, adjunto y decisión.
+:::
+:::
+
+::: {.focus}
+Al repetir el procesamiento del mismo buzón, el índice se conserva y se escriben cero archivos.
+:::
+
+
+## El borrador y su hilo
+
+::: {.correo-code}
+```text
+To: persona@example.invalid
+Subject: Re: Otra llamada de ayer
+In-Reply-To: <aviso-incompleto@example.invalid>
+
+¿Puedes indicarnos la referencia de la llamada
+o del expediente, si la tienes?
+```
+:::
+
+::: {.focus}
+`In-Reply-To` identifica el mensaje al que responde el borrador. Lee también el cuerpo para decidir qué evidencia aporta una respuesta.
+:::
+
+
+## Parte común en el notebook
+
+1. Abrir los correos del buzón y leer sus cabeceras, cuerpo y adjuntos.
+2. Leer la hora declarada en el CSV y cotejar el adjunto con lo que cuenta la persona en CALL-001.
+3. Clasificar los correos y revisar el motivo de cada decisión.
+4. Guardar el índice y repetir la ejecución para comprobar que no se duplica la evidencia.
+5. Generar e inspeccionar el borrador de seguimiento del aviso pendiente.
+
+
+## El buzón después de aplicar la regla
+
+::: {.correo-table}
+| Mensaje | Estado | Motivo |
+|:---|:---|:---|
+| Correo de seguimiento | **Vinculado a CALL‑001** | Cita la llamada en el asunto y el expediente en el cuerpo. |
+| Copia del seguimiento | **Duplicado** | Tiene los mismos bytes que el correo original. |
+| Aviso de otra llamada | **Pendiente de revisión** | Falta una referencia a la llamada o al expediente. |
+:::
+
+::: {.focus}
+El CSV sitúa CALL‑001 a las **17:42 CET del 8 de diciembre**, según la persona. El otro aviso también incluye una hora. ¿Qué dato le pedirías para vincularlo?
+:::
+
+
+## Reto A o B
+
+::: {.flow .two}
+::: {}
+**A · Coteja la respuesta al hilo**
+
+Incorpora la respuesta sintética. Coteja su `In-Reply-To` y la referencia a la llamada. Registra el vínculo propuesto con la frase que lo sostiene.
+
+El notebook incluye un desplegable con pistas y esqueleto.
+:::
+::: {}
+**B · Lleva el correo a tu proyecto**
+
+Define qué referencias permiten vincular un aviso a tus datos. Incluye un conflicto o un hilo ambiguo.
+
+En clase, muestra un vínculo claro y otro pendiente con su motivo.
+:::
+:::
+
+
+## Cierre y siguiente sesión
+
+::: {.flow}
+::: {}
+**Comparte una fila**
+
+Explica qué fragmento o referencia sostiene la decisión.
+:::
+::: {}
+**Guarda el avance en Git**
+
+Revisa el diff y sube el código y los recursos compartibles.
+:::
+::: {}
+**Funciones para el agente**
+
+En la próxima sesión, un agente podrá buscar avisos pendientes y preparar un borrador mediante herramientas con entradas y salidas definidas.
+:::
+:::
+
+
+## Referencias
+
+::: {.sources}
+- Python. [BytesParser](https://docs.python.org/3/library/email.parser.html) y [EmailMessage](https://docs.python.org/3/library/email.message.html).
+- IETF. [Formato del correo, RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) y [MIME, RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html).
+- IETF. [Acceso al buzón, IMAP4rev2](https://www.rfc-editor.org/rfc/rfc9051.html) y [transporte de correo, SMTP](https://www.rfc-editor.org/rfc/rfc5321.html).
+- CALL-001 y buzón sintético preparados para el curso.
+:::

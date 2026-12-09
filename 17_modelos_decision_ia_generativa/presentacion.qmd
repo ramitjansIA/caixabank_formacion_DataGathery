@@ -1,0 +1,259 @@
+---
+title: "Modelos de decisión de IA Generativa"
+subtitle: "Jev, Kev y la revisión de señales en una llamada"
+output-file: "17_modelos_decision_ia_generativa_presentacion.html"
+lang: es
+format:
+  revealjs:
+    theme: default
+    embed-resources: true
+    css: [plantilla_estilo.css, plantilla_academico.css, plantilla_revision.css, estilo_sesion.css]
+    html-math-method: mathml
+    center: true
+    slide-number: c/t
+    width: 1600
+    height: 900
+    logo: recursos/logos/upc.png
+    footer: "Python profesional para analítica avanzada · CaixaBank Advanced Analytics Program"
+---
+
+## Una señal que merece revisión
+
+::: {.decision-pair}
+::: {}
+**CALL-001 · Evidencia incompleta**
+
+La persona dice que recibió una llamada sospechosa. En el segmento 4 afirma que luego envió un correo con la hora de la llamada.
+:::
+::: {}
+**CALL-002 · Señal explícita**
+
+En el segmento 2, la persona afirma que durante la llamada le pidieron su contraseña de banca móvil.
+:::
+:::
+
+::: {.focus}
+¿La transcripción documenta una petición de la contraseña de banca móvil durante la llamada sospechosa?
+:::
+
+
+## De generar texto a puntuar opciones
+
+::: {.decision-pair}
+::: {}
+**Qwen Instruct · Generación**
+
+Recibe la transcripción y la pregunta. Selecciona un token de salida, lo añade al contexto y repite el paso hasta terminar.
+:::
+::: {}
+**Jev y Kev · Decisión**
+
+Reciben la transcripción, la pregunta y las opciones admitidas. Devuelven una distribución sobre esas opciones.
+:::
+:::
+
+::: {.focus}
+La aplicación define las opciones y conserva la responsabilidad sobre qué hacer con el resultado.
+:::
+
+
+## Qué hace la capa de decisión
+
+::: {.decision-flow}
+::: {}
+**Contexto y opciones**  
+Transcripción, pregunta y descripción de las respuestas posibles.
+:::
+::: {}
+**Backbone de Kev**  
+Produce estados ocultos para la pregunta y las opciones.
+:::
+::: {}
+**Pointer head**  
+Puntúa cada opción y aplica softmax sobre las opciones.
+:::
+:::
+
+$$
+p_i=\frac{\exp(s_i/T)}{\sum_j \exp(s_j/T)}
+$$
+
+$s_i$ es la puntuación de la opción $i$. La temperatura $T$ controla cuánto se concentran las probabilidades en las opciones mejor puntuadas.
+
+
+## Cómo se construye Kev-0.8B
+
+::: {.decision-flow}
+::: {}
+**Qwen3.5 base**  
+Sus pesos se mantienen congelados durante el fine-tuning.
+:::
+::: {}
+**Adaptador LoRA**  
+Aprende actualizaciones de bajo rango en capas seleccionadas.
+:::
+::: {}
+**Pointer head**  
+Aprende a elegir la opción correcta en ejemplos etiquetados.
+:::
+:::
+
+**Ejemplo de entrenamiento** · Transcripción + pregunta + opciones → etiqueta revisada por una persona.
+
+
+## Cuántos parámetros aprende LoRA
+
+::: {.lora-layout}
+::: {.decision-figure}
+![La salida de los pesos base se suma a la rama entrenable de bajo rango.](recursos/lora-figura-1.png)
+
+[Hu et al. (2022), figura 1](https://arxiv.org/abs/2106.09685).
+:::
+::: {}
+::: {.decision-formula}
+$$
+y=Wx+\frac{\alpha}{r}BAx
+$$
+:::
+
+::: {.decision-table}
+| En una proyección cuadrada de 4.096 dimensiones | Parámetros entrenables |
+|:---|---:|
+| Actualizar la matriz completa $W$ | $4.096\times4.096=16.777.216$ |
+| Aplicar LoRA de rango 16 | $16\times4.096+4.096\times16=131.072$ |
+:::
+
+$A$ proyecta a $r$ dimensiones. $B$ vuelve a la dimensión de salida. $\alpha/r$ escala la actualización.
+:::
+:::
+
+
+## Kev-0.8B frente a Qwen3.5-0.8B-Base
+
+Rafe y Das evaluaron el **checkpoint base exacto** y su versión adaptada sobre las mismas preguntas. Para Qwen leyeron la probabilidad de cada letra de respuesta.
+
+::: {.decision-table .backend-comparison}
+| Tarea | Diferencia de acierto de Kev respecto a Qwen Base | Intervalo del 95 % |
+|:---|---:|---:|
+| Decisiones estructuradas (D1) | +0,1 pp | −2,8 a +3,1 pp |
+| Clasificación de intenciones (CLINC-150) | **+56,5 pp** | +52,2 a +60,7 pp |
+| Clasificación de emociones | +8,2 pp | +4,4 a +12,0 pp |
+| Clasificación de cortesía | +14,3 pp | +8,0 a +20,5 pp |
+:::
+
+::: {.focus}
+Kev-0.8B tardó **84 ms de mediana** en una NVIDIA L4 en decisiones estructuradas. El estudio solo publica resultados de calidad para la comparación con este Qwen base.
+:::
+
+::: {.sources}
+[Rafe y Das (2026), tabla C.7](https://arxiv.org/pdf/2610.00346v2#page=33) y [tabla 9](https://arxiv.org/html/2610.00346v2#S5.SS3).
+:::
+
+
+## ¿Cuánto tarda Kev frente a Qwen?
+
+Latencia mediana en una NVIDIA RTX 5090. Kev-4B deriva de Qwen3.5-4B-Base. Las filas de Qwen usan su versión posentrenada.
+
+::: {.decision-table .backend-comparison}
+
+| Ruta de inferencia | HelpSteer2 | MultiPref |
+|:---|---:|---:|
+| Qwen3.5-4B · genera una respuesta | 571 ms | 578 ms |
+| Kev-4B · puntúa las opciones | **70 ms** | **174 ms** |
+| Qwen3.5-4B · lee los logits de las opciones | 60 ms | 119 ms |
+
+:::
+
+::: {.focus}
+
+Kev empleó **8,2 veces menos tiempo** en HelpSteer2 y **3,3 veces menos** en MultiPref que Qwen generando. Con lectura directa de logits, Qwen fue el más rápido en ambas tareas.
+
+:::
+
+::: {.sources}
+
+[Gondara et al. (2026), preprint, tabla 8](https://arxiv.org/html/2612.01182v1#A3.T8).
+
+:::
+
+
+## Qué vimos al medir Kev en este Mac
+
+::: {.decision-table .backend-comparison}
+| Kev-0.8B por HTTP local | CPU · PyTorch · float32 | GPU de Apple · MLX · bfloat16 |
+|:---|---:|---:|
+| Comparación de aula, con contexto en caché | 1.644 ms | **25 ms** |
+| Prueba de caché, contexto nuevo | 3.126 ms | **46 ms** |
+| Prueba de caché, mismo contexto repetido | 1.398 ms | **23 ms** |
+:::
+
+En ambas configuraciones, Kev coincidió con la revisión humana en los dos casos de aula.
+
+::: {.focus}
+Para interpretar la latencia, registra el dispositivo, el motor, la precisión y si el contexto se reutilizó.
+:::
+
+
+## Etiquetas y regla de revisión
+
+::: {.decision-table}
+| Etiqueta de referencia | Cuándo usarla | Acción propuesta en Python |
+|:---|:---|:---|
+| **Presente** | Una persona afirma explícitamente que le pidieron la contraseña. | Derivar a revisión prioritaria. |
+| **Ausente** | El relato indica explícitamente que no se la pidieron. | Registrar el resultado de esta señal. |
+| **Información insuficiente** | La transcripción no aclara si se pidió la contraseña. | Solicitar más evidencia o una revisión manual. |
+:::
+
+::: {.focus}
+El auditor lee el fragmento antes de validar el resultado. Una puntuación alta indica preferencia del modelo por una opción.
+:::
+
+
+## Parte común en el notebook
+
+::: {.decision-flow}
+::: {}
+**Consultar Kev**  
+Enviar las dos transcripciones por HTTP a un servidor local.
+:::
+::: {}
+**Leer el resultado**  
+Comparar barras por opción y comprobar los segmentos de referencia.
+:::
+::: {}
+**Medir y registrar**  
+Comparar latencias con Qwen2.5-0.5B-Instruct y guardar la propuesta y el cotejo.
+:::
+:::
+
+
+## Reto A o B
+
+::: {.decision-pair}
+::: {}
+**Reto A · Añadir una señal**
+
+Añade una pregunta sobre el correo de seguimiento. Define las opciones, interpreta el resultado y decide cómo cambia la propuesta si falta evidencia.
+:::
+::: {}
+**Reto B · Tu proyecto**
+
+Diseña dos preguntas de decisión sobre una fuente propia. Prueba un caso claro y otro ambiguo. Documenta qué señal condiciona tu regla.
+:::
+:::
+
+::: {.focus}
+Guarda el resultado y sube a Git los materiales compartibles. En Gradio mostraremos la evidencia que sustenta la propuesta y la revisión humana.
+:::
+
+
+## Referencias
+
+::: {.sources}
+- TypeSafe AI. [*System One API*](https://docs.typesafe.ai/api/system-one).
+- Jared Palmer. [*Kev*, arquitectura y cómo se entrena](https://github.com/jaredpalmer/kev#how-it-works) y [ficha de Kev-0.8B](https://huggingface.co/jaredpalmer/kev-0.8b).
+- Hu et al. (2022). [*LoRA: Low-Rank Adaptation of Large Language Models*](https://arxiv.org/abs/2106.09685).
+- Qwen. [*Qwen2.5-0.5B-Instruct*](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct).
+- Rafe y Das (2026). [*Benchmarking System One Decision Models*, tabla C.7](https://arxiv.org/pdf/2610.00346v2#page=33).
+- Gondara et al. (2026). [*Evaluating Jev-Style Decision Models Against LLM Judges for Data Selection*](https://arxiv.org/abs/2612.01182).
+:::

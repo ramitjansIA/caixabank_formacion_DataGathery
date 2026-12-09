@@ -1,0 +1,9 @@
+{
+  "id": "PROC-VISHING-01",
+  "tipo": "procedimiento",
+  "documento": "PROC-VISHING",
+  "titulo": "Registro de incidentes de voz",
+  "version": "1.0",
+  "fuente": "Ejemplo sintético para el reto A",
+  "texto": "En la versión 1.0 se registra el identificador de llamada y se adjunta una nota de seguimiento."
+}

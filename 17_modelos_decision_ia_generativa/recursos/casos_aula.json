@@ -1,0 +1,23 @@
+{
+  "call_001_en": {
+    "idioma": "en",
+    "origen": "../15_automatizacion_por_voz/recursos/CALL-001_respaldo.json",
+    "segmentos": [
+      {"id": 1, "inicio_s": 0, "fin_s": 5, "texto": "Good morning. Customer support here. How can I help you?"},
+      {"id": 2, "inicio_s": 5, "fin_s": 11, "texto": "I received a suspicious call yesterday. The notification on my phone showed 15 euros and 50 cents."},
+      {"id": 3, "inicio_s": 11, "fin_s": 14, "texto": "All right? You confirmed the transaction."},
+      {"id": 4, "inicio_s": 14, "fin_s": 19, "texto": "No, I did not confirm the transaction. Afterwards, I sent an email with the time of the call."}
+    ],
+    "evidencia": [2, 4]
+  },
+  "call_002": {
+    "idioma": "en",
+    "origen": "Transcripción sintética redactada para la sesión 17",
+    "segmentos": [
+      {"id": 1, "inicio_s": 0, "fin_s": 5, "texto": "I am reporting a suspicious call I received yesterday."},
+      {"id": 2, "inicio_s": 5, "fin_s": 11, "texto": "During the suspicious call, the caller explicitly asked me for my mobile banking password."},
+      {"id": 3, "inicio_s": 11, "fin_s": 16, "texto": "I ended the call without giving them the password."}
+    ],
+    "evidencia": [2]
+  }
+}

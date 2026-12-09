@@ -1,0 +1,26 @@
+From: Persona de prueba <persona@example.invalid>
+To: Equipo de =?utf-8?q?revisi=C3=B3n?= <revision@example.invalid>
+Subject: Seguimiento de la llamada =?utf-8?q?=C2=B7?= CALL-001
+Date: Wed, 09 Dec 2026 12:06:00 +0100
+Message-ID: <seguimiento-call001@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="audit-evidence-mime-2026"
+
+--audit-evidence-mime-2026
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Buenos d=C3=ADas. Tal como coment=C3=A9 por tel=C3=A9fono, adjunto la hora qu=
+e anot=C3=A9 tras recibir la llamada.
+Referencia del expediente: AUD-2026-017.
+
+--audit-evidence-mime-2026
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="detalle_llamada.csv"
+Content-Type: text/csv; charset="utf-8"
+MIME-Version: 1.0
+
+bGxhbWFkYSxmZWNoYV9ob3JhX2RlY2xhcmFkYSx6b25hLG9yaWdlbgpDQUxMLTAwMSwyMDI2LTEy
+LTA4VDE3OjQyOjAwKzAxOjAwLEV1cm9wZS9NYWRyaWQsZGVjbGFyYWNpb25fc2ludGV0aWNhCg==
+
+--audit-evidence-mime-2026--

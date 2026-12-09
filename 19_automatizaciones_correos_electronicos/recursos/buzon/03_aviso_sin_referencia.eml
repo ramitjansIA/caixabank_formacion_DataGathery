@@ -1,0 +1,24 @@
+From: Persona de prueba <persona@example.invalid>
+To: Equipo de =?utf-8?q?revisi=C3=B3n?= <revision@example.invalid>
+Subject: Otra llamada de ayer
+Date: Wed, 09 Dec 2026 12:20:00 +0100
+Message-ID: <aviso-incompleto@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="audit-evidence-mime-2026"
+
+--audit-evidence-mime-2026
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hola. Adjunto la hora que anoté. ¿Podéis revisar si ya está registrada?
+
+--audit-evidence-mime-2026
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="detalle_llamada.csv"
+Content-Type: text/csv; charset="utf-8"
+MIME-Version: 1.0
+
+ZmVjaGFfaG9yYV9kZWNsYXJhZGEsb3JpZ2VuCjIwMjYtMTItMDhUMTk6MDU6MDArMDE6MDAsZGVj
+bGFyYWNpb25fc2ludGV0aWNhCg==
+
+--audit-evidence-mime-2026--
